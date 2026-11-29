@@ -20,9 +20,8 @@ public class ServoEx {
         servoPos.setPosition(angle);
     }
 
-    public void setServoRot(double power){
+    public void setServoRot(double power) {
         servoRot.setPower(power);
     }
-
 
 }

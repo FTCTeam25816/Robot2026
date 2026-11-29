@@ -10,6 +10,16 @@ public class Constants {
 
     // Gate Constants
 
+    public static final double NECTAR_OPEN = 0;
+    public static final double NECTAR_CLOSED = 0;
+    public static final double POLLEN_OPEN = 0;
+    public static final double POLLEN_CLOSED = 0;
+    public static final double ELEVATOR_ENTRANCE_OPEN = 0;
+    public static final double ELEVATOR_ENTRANCE_CLOSED = 0;
+    public static final double ELEVATOR_EXIT_OPEN = 0;
+    public static final double ELEVATOR_EXIT_CLOSED = 0;
+
+
     // Elevator Constants
 
 

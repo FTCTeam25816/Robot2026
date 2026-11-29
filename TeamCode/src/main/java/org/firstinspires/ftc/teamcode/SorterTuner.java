@@ -1,0 +1,51 @@
+package org.firstinspires.ftc.teamcode;
+
+import com.qualcomm.robotcore.eventloop.opmode.OpMode;
+import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+import com.qualcomm.robotcore.hardware.Servo;
+
+@TeleOp
+public class SorterTuner extends OpMode {
+    private Servo testServo;
+    private String directionState = "Regular";
+    private double targetPosition = 0;
+
+    @Override
+    public void init(){
+        testServo = hardwareMap.get(Servo.class, "nectarServo");
+    }
+
+    @Override
+    public void loop(){
+        if (gamepad1.aWasPressed()){
+            if (directionState.equals("Regular")){
+                directionState = "Reversed";
+                testServo.setDirection(Servo.Direction.REVERSE);
+            }
+            else {
+                testServo.setDirection(Servo.Direction.FORWARD);
+            }
+        }
+
+        if (gamepad1.dpadRightWasPressed()){
+            targetPosition += 0.1;
+        }
+        if (gamepad1.dpadLeftWasPressed()){
+            targetPosition -= 0.1;
+        }
+        if (gamepad1.dpadUpWasPressed()){
+            targetPosition += 0.01;
+        }
+        if (gamepad1.dpadDownWasPressed()){
+            targetPosition -= 0.01;
+        }
+
+        testServo.setPosition(targetPosition);
+
+        telemetry.addData("Current Target Position", targetPosition);
+        telemetry.addData("Current Direction", directionState);
+        telemetry.addLine("R/L DPad for 0.1");
+        telemetry.addLine("U/D DPad for 0.01");
+    }
+
+}

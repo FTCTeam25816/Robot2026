@@ -7,20 +7,20 @@ import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 
 public class FlywheelTuner extends OpMode {
-    public DcMotorEx flywheelMotor;
+    private DcMotorEx flywheelMotor;
 
     double ticksPerRev;
 
     // RPM
-    public double highRPM = 1500;
-    public double lowRPM = 900;
-    public double curTargetRPM = highRPM;
-    double F = 0;
-    double P = 0;
+    private double highRPM = 1500;
+    private double lowRPM = 900;
+    private double curTargetRPM = highRPM;
+    private double F = 0;
+    private double P = 0;
 
-    double[] stepSizes = {10.0,1.0,0.1,0.001,0.0001};
+    private double[] stepSizes = {10.0,1.0,0.1,0.001,0.0001};
 
-    int stepIndex = 0;
+    private int stepIndex = 0;
 
     @Override
     public void init(){
