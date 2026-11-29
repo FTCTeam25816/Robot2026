@@ -5,9 +5,9 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.Servo;
 
 @TeleOp
-public class SorterTuner extends OpMode {
+public class ServoTuner extends OpMode {
     private Servo testServo;
-    private String directionState = "Regular";
+    private String directionState = "Forward";
     private double targetPosition = 0;
 
     @Override
@@ -17,8 +17,8 @@ public class SorterTuner extends OpMode {
 
     @Override
     public void loop(){
-        if (gamepad1.aWasPressed()){
-            if (directionState.equals("Regular")){
+        if (gamepad1.right_trigger_pressed){
+            if (directionState.equals("Forward")){
                 directionState = "Reversed";
                 testServo.setDirection(Servo.Direction.REVERSE);
             }
@@ -44,8 +44,10 @@ public class SorterTuner extends OpMode {
 
         telemetry.addData("Current Target Position", targetPosition);
         telemetry.addData("Current Direction", directionState);
+        telemetry.addLine("Use right trigger to change direction");
         telemetry.addLine("R/L DPad for 0.1");
         telemetry.addLine("U/D DPad for 0.01");
+
     }
 
 }

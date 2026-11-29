@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.teamcode.mechanisms;
 
+import static org.firstinspires.ftc.teamcode.Constants.FAST_INTAKE;
+
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
@@ -20,7 +22,7 @@ public class Intake {
         leftMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
         rightMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
 
-        leftMotor.setDirection(DcMotor.Direction.REVERSE); // Either need to reverse the left or right
+        // leftMotor.setDirection(DcMotor.Direction.REVERSE); // Either need to reverse the left or right
     }
 
     public void setIntakePower(double power){
@@ -34,15 +36,33 @@ public class Intake {
     }
 
     public void fastIntake(){
-        setIntakePower(0.8);
+        setIntakePower(FAST_INTAKE);
     }
-
 
     // Should change to actual speed if we are connecting encoders
-    public double getLeftIntakeSpeed(){
+    public double getLeftIntakePower(){
         return leftMotor.getPower();
     }
-    public double getRightIntakeSpeed(){
+    public double getRightIntakePower(){
         return rightMotor.getPower();
     }
+
+    public void changeLeftDirection(String directionState){
+        if (directionState.equals("Forward")){
+            leftMotor.setDirection(DcMotorSimple.Direction.REVERSE);
+        }
+        else{
+            leftMotor.setDirection(DcMotorSimple.Direction.FORWARD);
+        }
+    }
+
+    public void changeRightDirection(String directionState){
+        if (directionState.equals("Forward")){
+            rightMotor.setDirection(DcMotorSimple.Direction.REVERSE);
+        }
+        else{
+            rightMotor.setDirection(DcMotorSimple.Direction.FORWARD);
+        }
+    }
+
 }

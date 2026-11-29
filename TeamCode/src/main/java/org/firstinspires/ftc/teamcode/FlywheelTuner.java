@@ -22,11 +22,12 @@ public class FlywheelTuner extends OpMode {
 
     private int stepIndex = 0;
 
+    private String directionState = "Forward";
+
     @Override
     public void init(){
         flywheelMotor = hardwareMap.get(DcMotorEx.class, "nectarMotor");
         flywheelMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        flywheelMotor.setDirection(DcMotorSimple.Direction.REVERSE);
 
         PIDFCoefficients pidfCoefficients = new PIDFCoefficients(P,0,0,F);
         flywheelMotor.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, pidfCoefficients);
@@ -40,6 +41,15 @@ public class FlywheelTuner extends OpMode {
     public void loop(){
 
         // get all our gamepad commands
+
+        if (gamepad1.right_trigger_pressed){
+            if (directionState.equals("Forward")){
+                flywheelMotor.setDirection(DcMotor.Direction.REVERSE);
+            }
+            else{
+                flywheelMotor.setDirection(DcMotorSimple.Direction.FORWARD);
+            }
+        }
 
         if(gamepad1.yWasPressed()){
             if (curTargetRPM == highRPM){
@@ -76,6 +86,7 @@ public class FlywheelTuner extends OpMode {
         double curRPM = flywheelMotor.getVelocity() / ticksPerRev * 60;
         double error = curTargetRPM - curRPM;
 
+        telemetry.addData("Current Direction (Use Right Trigger)", directionState);
         telemetry.addData("Target RPM", curTargetRPM);
         telemetry.addData("Current RPM", "%.2f", curRPM);
         telemetry.addData("Error", "%.2f", curRPM);

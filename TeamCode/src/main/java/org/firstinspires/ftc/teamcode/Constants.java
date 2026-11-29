@@ -3,9 +3,25 @@ package org.firstinspires.ftc.teamcode;
 public class Constants {
 
     // Intake Constants
+    public static final double FAST_INTAKE = 0.8;
+    public static final double SLOW_INTAKE = 0.3;
+
+    public static enum IntakeState{
+        FAST (0.8),
+        SLOW (0.3),
+        REVERSING (-0.5),
+        STOPPED (0.0);
+
+        public final double power;
+        IntakeState (double power){
+            this.power = power;
+        }
+    }
+
 
     // Shooter Constants
-    public static final double FAST_RPM = 1500;
+    public static final double toleranceRPM = 100;
+    public static final double FAST_SHOOTER = 1500;
     public static final double IDLE_RPM = 900;
 
     // Gate Constants
