@@ -1,7 +1,9 @@
 package org.firstinspires.ftc.teamcode.mechanisms;
 
+import static org.firstinspires.ftc.teamcode.Constants.IDLE_RPM;
 import static org.firstinspires.ftc.teamcode.Constants.POLLEN_CLOSED;
 import static org.firstinspires.ftc.teamcode.Constants.POLLEN_OPEN;
+import static org.firstinspires.ftc.teamcode.Constants.toleranceRPM;
 
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
@@ -12,11 +14,13 @@ import com.qualcomm.robotcore.hardware.Servo;
 // All speed is done in terms of RPM
 // The default is encoder ticks per second
 public class PollenShooter {
-    DcMotorEx pollenMotor; // The smaller one
+    private DcMotorEx pollenMotor; // The smaller one
     private Servo pollenServo;
-    double pollenTicksPerRev;
+    private double pollenTicksPerRev;
+    private double setpointRPM;
 
-    public void init (HardwareMap hwMap){
+
+    public void init(HardwareMap hwMap) {
         pollenMotor = hwMap.get(DcMotorEx.class, "pollenMotor");
         pollenMotor.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
         pollenMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
@@ -28,26 +32,67 @@ public class PollenShooter {
         pollenServo.scaleRange(POLLEN_OPEN, POLLEN_OPEN);
     }
 
-    public void setPollenRPM (double rpm){
+    public void setPollenRPM(double rpm) {
+        setpointRPM = rpm;
         pollenMotor.setVelocity(rpm * pollenTicksPerRev / 60);
         // Have to convert from RPM to ticks per second
     }
 
-    public void stopPollenMotor(){
+    public void idleSpeed() {
+        setPollenRPM(IDLE_RPM);
+    }
+
+    public void stopPollenMotor() {
         pollenMotor.setVelocity(0);
     }
-    
-    public double getPollenRPM (){
+
+    public double getPollenRPM() {
         return (pollenMotor.getVelocity() / pollenTicksPerRev * 60);
     }
 
-    public void openPollenGate(){
+    public boolean isAtSetpointRPM() {
+        return (Math.abs(setpointRPM - getPollenRPM()) <= toleranceRPM);
+    }
+
+    public void openPollenGate() {
         pollenServo.setPosition(POLLEN_OPEN);
     }
 
-    public void closePollenGate(){
+    public void closePollenGate() {
         pollenServo.setPosition(POLLEN_CLOSED);
     }
-
-    // public boolean shooterAtSpeed(){}
 }
+
+    /* public void update(){
+        switch (currentState){
+            case STOPPED:
+                stopPollenMotor();
+                closePollenGate();
+                break;
+            case IDLE:
+                idleSpeed();
+                closePollenGate();
+                break;
+            case SPINNING_UP:
+                setPollenRPM(2000);
+                closePollenGate();
+                if (isAtSetpointRPM()) {
+                    currentState = PShooterState.SHOOTING;
+                }
+                break;
+            case SHOOTING:
+                if (!isAtSetpointRPM()){
+                    currentState = PShooterState.SPINNING_UP;
+                }
+                openPollenGate();
+                break;
+        }
+    }
+
+    public static enum PShooterState{
+        STOPPED,
+        IDLE,
+        SPINNING_UP,
+        SHOOTING,
+    } */
+

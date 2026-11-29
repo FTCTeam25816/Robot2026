@@ -4,6 +4,7 @@ import static org.firstinspires.ftc.teamcode.Constants.NECTAR_CLOSED;
 import static org.firstinspires.ftc.teamcode.Constants.NECTAR_OPEN;
 import static org.firstinspires.ftc.teamcode.Constants.POLLEN_CLOSED;
 import static org.firstinspires.ftc.teamcode.Constants.POLLEN_OPEN;
+import static org.firstinspires.ftc.teamcode.Constants.toleranceRPM;
 
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
@@ -14,9 +15,10 @@ import com.qualcomm.robotcore.hardware.Servo;
 // All speed is done in terms of RPM
 // The default is encoder ticks per second
 public class NectarShooter {
-    DcMotorEx nectarMotor; // The larger one
-    Servo nectarServo;
-    double nectarTicksPerRev;
+    private DcMotorEx nectarMotor; // The larger one
+    private Servo nectarServo;
+    private double nectarTicksPerRev;
+    private double setpointRPM;
 
     public void init (HardwareMap hwMap){
         nectarMotor = hwMap.get(DcMotorEx.class, "nectarMotor");
@@ -31,6 +33,7 @@ public class NectarShooter {
     }
 
     public void setNectarRPM (double rpm){
+        setpointRPM = rpm;
         nectarMotor.setVelocity(rpm * nectarTicksPerRev / 60);
         // Have to convert from RPM to ticks per second
     }
@@ -43,6 +46,10 @@ public class NectarShooter {
         return (nectarMotor.getVelocity() / nectarTicksPerRev * 60);
     }
 
+    public boolean isAtSetpointRPM(){
+        return (Math.abs(setpointRPM - getNectarRPM()) <= toleranceRPM);
+    }
+
     public void openNectarGate(){
         nectarServo.setPosition(NECTAR_OPEN);
     }
@@ -50,5 +57,6 @@ public class NectarShooter {
     public void closePollenGate(){
         nectarServo.setPosition(NECTAR_CLOSED);
     }
+
 
 }

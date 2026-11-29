@@ -14,13 +14,13 @@ import org.firstinspires.ftc.teamcode.mechanisms.PollenShooter;
 // Gamepad2 is for sorting and scoring
 
 public class TeleOp extends OpMode {
-    Elevator elevator = new Elevator();
-    Intake intake = new Intake();
     MecanumDrive drive = new MecanumDrive();
-
+    private double forward, strafe, rotate;
+    Intake intake = new Intake();
     PollenShooter pollenShooter = new PollenShooter();
 
     NectarShooter nectarShooter = new NectarShooter();
+    Elevator elevator = new Elevator();
 
 
 
@@ -35,21 +35,35 @@ public class TeleOp extends OpMode {
 
     @Override
     public void loop(){
+        // Drive
+        forward = gamepad1.left_stick_y;
+        strafe = gamepad1.left_stick_x;
+        rotate = gamepad1.right_stick_x;
 
+        drive.driveFieldRelative(forward, strafe, rotate);
+
+
+        // Intake
         if (gamepad1.a){
-            intake.fastIntake();
-            telemetry.addData("Intake State", "Fast Intake Active");
-            telemetry.addData("Left Intake Speed", intake.getLeftIntakePower());
-            telemetry.addData("Right Intake Speed", intake.getRightIntakePower());
+            intake.setState(Intake.IntakeState.FAST);
+        }
+        else if (gamepad1.a && (gamepad1.right_trigger > 0.1)){
+            intake.setState(Intake.IntakeState.REVERSING);
         }
         else {
-            intake.stopIntake();
-            telemetry.addData("Intake State", "Stopped");
+            intake.setState(Intake.IntakeState.STOPPED);
         }
+        intake.update();
 
-        if (gamepad2.a){
+        // Pollen Shooter
 
-        }
+        // Nectar Shooter
+
+        // Elevator
+
+
+        //
+
 
     }
 

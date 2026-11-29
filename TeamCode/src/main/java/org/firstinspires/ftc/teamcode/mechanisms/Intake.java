@@ -6,12 +6,15 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
+import org.firstinspires.ftc.teamcode.Constants;
+
 // USING DC MOTORS WITH ENCODERS OR NOT?
 // MUST CHECK
 
 public class Intake {
     private DcMotor leftMotor;
     private DcMotor rightMotor;
+    private IntakeState currentState = IntakeState.STOPPED;
 
     public void init(HardwareMap hwMap){
         leftMotor = hwMap.get(DcMotor.class, "leftIntakeMotor");
@@ -35,16 +38,24 @@ public class Intake {
         rightMotor.setPower(0);
     }
 
-    public void fastIntake(){
-        setIntakePower(FAST_INTAKE);
-    }
-
     // Should change to actual speed if we are connecting encoders
     public double getLeftIntakePower(){
         return leftMotor.getPower();
     }
     public double getRightIntakePower(){
         return rightMotor.getPower();
+    }
+
+    public void setState(IntakeState intakeState){
+        this.currentState = intakeState;
+    }
+
+    public IntakeState getIntakeState (){
+        return currentState;
+    }
+
+    public void update(){
+        setIntakePower(currentState.power);
     }
 
     public void changeLeftDirection(String directionState){
@@ -65,4 +76,18 @@ public class Intake {
         }
     }
 
+    public static enum IntakeState{
+        FAST (0.8),
+        SLOW (0.3),
+        REVERSING (-0.5),
+        STOPPED (0.0);
+
+        public final double power;
+        IntakeState (double power){
+            this.power = power;
+        }
+    }
+
 }
+
+
