@@ -51,6 +51,7 @@ public class NectarShooter {
     }
 
     public void openNectarGate(){
+
         nectarServo.setPosition(NECTAR_OPEN);
     }
 

@@ -43,7 +43,6 @@ public class Elevator {
 
 
     // Elevator Movement Methods
-
     public void setElevatorPower(double power){
         elevatorServo1.setPower(power);
         elevatorServo2.setPower(power);
