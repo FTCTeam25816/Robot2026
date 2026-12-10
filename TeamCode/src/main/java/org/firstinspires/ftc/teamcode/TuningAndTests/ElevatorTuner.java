@@ -17,9 +17,15 @@ public class ElevatorTuner extends OpMode {
 
     @Override
     public void loop(){
-        elevatorPower = gamepad1.right_stick_y;
+        elevatorPower = -gamepad1.right_stick_y;
         if (Math.abs(elevatorPower) < 0.08){
-            elevatorPower = 0;
+            elevatorPower = 0.03;
+        }
+        if(gamepad1.xWasPressed()){
+            elevatorPower += 0.01;
+        }
+        if(gamepad1.yWasPressed()){
+            elevatorPower -= 0.01;
         }
         elevator.setElevatorPower(elevatorPower);
         telemetry.addData("Target Elevator Power (Right Joystick Up/Down)", elevatorPower);

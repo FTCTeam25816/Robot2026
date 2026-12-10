@@ -30,13 +30,13 @@ public class Elevator {
         rightElevatorServo = hwMap.get(CRServo.class, "rightElevatorServo");
         leftElevatorServo = hwMap.get(CRServo.class, "leftElevatorServo");
 
-        // elevatorMotor1.setDirection(DcMotorSimple.Direction.REVERSE);
+        leftElevatorServo.setDirection(DcMotorSimple.Direction.REVERSE);
         // elevatorMotor2.setDirection(DcMotorSimple.Direction.REVERSE);
 
         // For GATES
         nectarSideServo = hwMap.get(Servo.class, "nectarSideServo");
         pollenSideServo = hwMap.get(Servo.class, "pollenSideServo");
-        nectarSideServo.scaleRange(NECTAR_SIDE_OPEN, NECTAR_SIDE_CLOSED);
+        nectarSideServo.scaleRange(NECTAR_SIDE_CLOSED, NECTAR_SIDE_OPEN);
         pollenSideServo.scaleRange(POLLEN_SIDE_OPEN, POLLEN_SIDE_CLOSED);
 
         // Magnetic Limit Switch

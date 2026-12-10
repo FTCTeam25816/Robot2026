@@ -33,7 +33,7 @@ public class NectarShooter {
 
         nectarServo = hwMap.get(Servo.class, "nectarShooterServo");
         // nectarServo.setDirection(Servo.Direction.REVERSE);
-        nectarServo.scaleRange(NECTAR_CLOSED, NECTAR_OPEN);
+        nectarServo.scaleRange(NECTAR_OPEN, NECTAR_CLOSED);
     }
 
     public void setNectarRPM (double rpm){

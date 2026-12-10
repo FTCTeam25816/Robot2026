@@ -8,7 +8,7 @@ import org.firstinspires.ftc.teamcode.mechanisms.Intake;
 @TeleOp
 public class IntakeTuner extends OpMode {
     Intake intake = new Intake();
-    String leftMotorDirectionState = "Forward";
+    String leftMotorDirectionState = "REVERSE";
     String rightMotorDirectionState = "Forward";
 
     private double[] stepSizes = {0.1, 0.05, 0.01};
