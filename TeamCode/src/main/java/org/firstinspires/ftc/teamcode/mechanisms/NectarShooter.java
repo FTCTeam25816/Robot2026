@@ -4,15 +4,8 @@ import static org.firstinspires.ftc.teamcode.Constants.NECTAR_CLOSED;
 import static org.firstinspires.ftc.teamcode.Constants.NECTAR_FAST_SHOOTER_POWER;
 import static org.firstinspires.ftc.teamcode.Constants.NECTAR_IDLE_POWER;
 import static org.firstinspires.ftc.teamcode.Constants.NECTAR_OPEN;
-import static org.firstinspires.ftc.teamcode.Constants.POLLEN_CLOSED;
-import static org.firstinspires.ftc.teamcode.Constants.POLLEN_FAST_SHOOTER_POWER;
-import static org.firstinspires.ftc.teamcode.Constants.POLLEN_IDLE_POWER;
-import static org.firstinspires.ftc.teamcode.Constants.POLLEN_OPEN;
 import static org.firstinspires.ftc.teamcode.Constants.toleranceRPM;
-import static org.firstinspires.ftc.teamcode.mechanisms.PollenShooter.PollenShooterState.FAST;
-import static org.firstinspires.ftc.teamcode.mechanisms.PollenShooter.PollenShooterState.IDLE;
-import static org.firstinspires.ftc.teamcode.mechanisms.PollenShooter.PollenShooterState.MANUAL;
-import static org.firstinspires.ftc.teamcode.mechanisms.PollenShooter.PollenShooterState.STOPPED;
+
 
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
@@ -40,7 +33,7 @@ public class NectarShooter {
 
         nectarServo = hwMap.get(Servo.class, "nectarShooterServo");
         // nectarServo.setDirection(Servo.Direction.REVERSE);
-        nectarServo.scaleRange(POLLEN_OPEN, POLLEN_OPEN);
+        nectarServo.scaleRange(NECTAR_CLOSED, NECTAR_OPEN);
     }
 
     public void setNectarRPM (double rpm){
@@ -92,7 +85,7 @@ public class NectarShooter {
     }
 
     public void update() {
-        switch (currentNectarServoState) {
+        switch (currentNectarShooterState) {
             case STOPPED:
                 setNectarPower(0);
                 break;
@@ -127,8 +120,5 @@ public class NectarShooter {
         OPEN,
         CLOSED
     }
-
-
-
 
 }
