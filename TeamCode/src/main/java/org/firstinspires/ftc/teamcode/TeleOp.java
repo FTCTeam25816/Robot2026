@@ -35,7 +35,7 @@ public class TeleOp extends OpMode {
     @Override
     public void loop(){
         // Drive
-        forward = gamepad1.left_stick_y;
+        forward = -gamepad1.left_stick_y;
         strafe = gamepad1.left_stick_x;
         rotate = gamepad1.right_stick_x;
 
@@ -65,6 +65,7 @@ public class TeleOp extends OpMode {
         telemetry.addData("Current Intake State", intake.getCurrentIntakeState());
         telemetry.addData("Left Intake Power", intake.getLeftIntakePower());
         telemetry.addData("Right Intake Power", intake.getRightIntakePower());
+        telemetry.addLine(" ");
 
         // Pollen Shooter
         if (gamepad2.aWasPressed()){
@@ -89,6 +90,7 @@ public class TeleOp extends OpMode {
         telemetry.addData("Current Nectar Shooter State",nectarShooter.getCurrentNectarShooterState());
         telemetry.addData("Current Nectar Servo State",nectarShooter.getCurrentNectarServoState());
         telemetry.addData("Pollen Power", nectarShooter.getNectarPower());
+        telemetry.addLine(" ");
 
         // Nectar Shooter
         if (gamepad2.xWasPressed()){
@@ -113,6 +115,7 @@ public class TeleOp extends OpMode {
         telemetry.addData("Current Pollen Shooter State",pollenShooter.getCurrentPollenShooterState());
         telemetry.addData("Current Pollen Servo State",pollenShooter.getCurrentPollenServoState());
         telemetry.addData("Pollen Power", pollenShooter.getPollenPower());
+        telemetry.addLine(" ");
 
         // Elevator
         double elevatorPower = -gamepad2.left_stick_y;
