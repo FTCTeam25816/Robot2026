@@ -22,6 +22,7 @@ public class ShootThenLeft extends LinearOpMode {
         telemetry.update();
         waitForStart();
 
+        runTime.reset();
         pollenShooter.setPollenShooterState(PollenShooter.PollenShooterState.FAST);
         pollenShooter.update();
 
