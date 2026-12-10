@@ -1,0 +1,134 @@
+package org.firstinspires.ftc.teamcode.TuningAndTests;
+
+import com.qualcomm.robotcore.eventloop.opmode.OpMode;
+
+import org.firstinspires.ftc.teamcode.mechanisms.Elevator;
+import org.firstinspires.ftc.teamcode.mechanisms.Intake;
+import org.firstinspires.ftc.teamcode.mechanisms.MecanumDrive;
+import org.firstinspires.ftc.teamcode.mechanisms.NectarShooter;
+import org.firstinspires.ftc.teamcode.mechanisms.PollenShooter;
+
+@com.qualcomm.robotcore.eventloop.opmode.TeleOp
+
+// Gamepad1 is for driving and intaking
+// Gamepad2 is for sorting and scoring
+
+public class Test2 extends OpMode {
+
+    PollenShooter pollenShooter = new PollenShooter();
+    NectarShooter nectarShooter = new NectarShooter();
+    Elevator elevator = new Elevator();
+
+
+
+    @Override
+    public void init(){
+        elevator.init(hardwareMap);
+        pollenShooter.init(hardwareMap);
+        nectarShooter.init(hardwareMap);
+    }
+
+    @Override
+    public void loop(){
+
+
+        // Pollen Shooter
+        if (gamepad2.aWasPressed()){
+            if (nectarShooter.getCurrentNectarShooterState() == NectarShooter.NectarShooterState.IDLE){
+                nectarShooter.setNectarShooterState(NectarShooter.NectarShooterState.FAST);
+            }
+            else if (nectarShooter.getCurrentNectarShooterState() == NectarShooter.NectarShooterState.FAST){
+                nectarShooter.setNectarShooterState(NectarShooter.NectarShooterState.IDLE);
+            }
+        }
+
+        if (gamepad2.bWasPressed()){
+            if (nectarShooter.getCurrentNectarServoState() == NectarShooter.NectarServoState.CLOSED){
+                nectarShooter.setNectarServoState(NectarShooter.NectarServoState.OPEN);
+            }
+            else if (nectarShooter.getCurrentNectarServoState() == NectarShooter.NectarServoState.OPEN){
+                nectarShooter.setNectarServoState(NectarShooter.NectarServoState.CLOSED);
+            }
+        }
+        nectarShooter.update();
+        telemetry.addLine("NECTAR_SHOOTER");
+        telemetry.addData("Current Nectar Shooter State",nectarShooter.getCurrentNectarShooterState());
+        telemetry.addData("Current Nectar Servo State",nectarShooter.getCurrentNectarServoState());
+        telemetry.addData("Pollen Power", nectarShooter.getNectarPower());
+        telemetry.addLine("");
+
+        // Nectar Shooter
+        if (gamepad2.xWasPressed()){
+            if (pollenShooter.getCurrentPollenShooterState() == PollenShooter.PollenShooterState.IDLE){
+                pollenShooter.setPollenShooterState(PollenShooter.PollenShooterState.FAST);
+            }
+            else if (pollenShooter.getCurrentPollenShooterState() == PollenShooter.PollenShooterState.FAST){
+                pollenShooter.setPollenShooterState(PollenShooter.PollenShooterState.IDLE);
+            }
+        }
+
+        if (gamepad2.yWasPressed()){
+            if (pollenShooter.getCurrentPollenServoState() == PollenShooter.PollenServoState.CLOSED){
+                pollenShooter.setPollenServoState(PollenShooter.PollenServoState.OPEN);
+            }
+            else if (pollenShooter.getCurrentPollenServoState() == PollenShooter.PollenServoState.OPEN){
+                pollenShooter.setPollenServoState(PollenShooter.PollenServoState.CLOSED);
+            }
+        }
+        pollenShooter.update();
+        telemetry.addLine("POLLEN_SHOOTER");
+        telemetry.addData("Current Pollen Shooter State",pollenShooter.getCurrentPollenShooterState());
+        telemetry.addData("Current Pollen Servo State",pollenShooter.getCurrentPollenServoState());
+        telemetry.addData("Pollen Power", pollenShooter.getPollenPower());
+        telemetry.addLine("");
+
+        // Elevator
+        double elevatorPower = -gamepad2.left_stick_y;
+        if (Math.abs(elevatorPower) > 0.08){
+            elevator.setElevatorPower(elevatorPower);
+        }
+
+        if (gamepad2.dpadRightWasPressed()){
+            if (elevator.getPollenSideServoState() == Elevator.PollenSideServoState.CLOSED){
+                elevator.setPollenSideServoState(Elevator.PollenSideServoState.OPEN);
+            }
+            else if (elevator.getPollenSideServoState() == Elevator.PollenSideServoState.OPEN){
+                elevator.setPollenSideServoState(Elevator.PollenSideServoState.CLOSED);
+            }
+        }
+        if (gamepad2.dpadLeftWasPressed()){
+            if (elevator.getNectarSideServoState() == Elevator.NectarSideServoState.CLOSED){
+                elevator.setNectarSideServoState(Elevator.NectarSideServoState.OPEN);
+            }
+            else if (elevator.getNectarSideServoState() == Elevator.NectarSideServoState.OPEN){
+                elevator.setNectarSideServoState(Elevator.NectarSideServoState.CLOSED);
+            }
+        }
+
+        elevator.update();
+
+
+        telemetry.addLine("ELEVATOR");
+        telemetry.addData("Nectar Side Servo State (RIGHT)", elevator.getNectarSideServoState());
+        telemetry.addData("Pollen Side Servo State (LEFT)", elevator.getPollenSideServoState());
+        telemetry.addData("Right Elevator Servo Power", elevator.getRightElevatorPower());
+        telemetry.addData("Left Elevator Servo Power", elevator.getLeftElevatorPower());
+
+
+
+    }
+
+    @Override
+    public void stop(){
+        nectarShooter.setNectarServoState(NectarShooter.NectarServoState.CLOSED);
+        nectarShooter.setNectarShooterState(NectarShooter.NectarShooterState.STOPPED);
+        nectarShooter.update();
+        pollenShooter.setPollenShooterState(PollenShooter.PollenShooterState.STOPPED);
+        pollenShooter.setPollenServoState(PollenShooter.PollenServoState.CLOSED);
+        pollenShooter.update();
+        elevator.setNectarSideServoState(Elevator.NectarSideServoState.CLOSED);
+        elevator.setPollenSideServoState(Elevator.PollenSideServoState.CLOSED);
+        elevator.update();
+    }
+
+}

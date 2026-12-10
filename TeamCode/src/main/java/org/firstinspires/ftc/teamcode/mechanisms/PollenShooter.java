@@ -34,7 +34,6 @@ public class PollenShooter {
         pollenMotor = hwMap.get(DcMotorEx.class, "pollenShooterMotor");
         pollenMotor.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
         pollenMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
-        pollenMotor.setDirection(DcMotorEx.Direction.REVERSE); // CHANGE DIRECTION
         pollenTicksPerRev = pollenMotor.getMotorType().getTicksPerRev();
 
         pollenServo = hwMap.get(Servo.class, "pollenShooterServo");
