@@ -8,6 +8,7 @@ import org.firstinspires.ftc.teamcode.mechanisms.Elevator;
 @TeleOp
 public class ElevatorTuner extends OpMode {
     Elevator elevator = new Elevator();
+    double elevatorPower;
 
     @Override
     public void init(){
@@ -16,15 +17,12 @@ public class ElevatorTuner extends OpMode {
 
     @Override
     public void loop(){
-        if (gamepad1.dpad_up){
-            if (!elevator.isElevatorAtBottom()){
-                elevator.raise();
-            }
+        elevatorPower = gamepad1.right_stick_y;
+        if (Math.abs(elevatorPower) < 0.08){
+            elevatorPower = 0;
         }
-        if (gamepad1.aWasPressed()){
-            elevator.setElevatorPower(0);
-        }
-
+        elevator.setElevatorPower(elevatorPower);
+        telemetry.addData("Target Elevator Power (Right Joystick Up/Down)", elevatorPower);
     }
 
 }

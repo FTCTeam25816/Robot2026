@@ -1,9 +1,10 @@
 package org.firstinspires.ftc.teamcode.Examples.Examples.teleops;
 
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
-@TeleOp
+@Disabled
 public class GamePadPractice extends OpMode {
 
     @Override

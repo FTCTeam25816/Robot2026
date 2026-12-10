@@ -48,7 +48,11 @@ public class Intake {
     }
 
     public void setState(IntakeState intakeState){
-        this.currentState = intakeState;
+        currentState = intakeState;
+    }
+
+    public IntakeState getCurrentIntakeState(){
+        return currentState;
     }
 
     public IntakeState getIntakeState (){

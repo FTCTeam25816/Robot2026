@@ -1,10 +1,18 @@
 package org.firstinspires.ftc.teamcode.mechanisms;
 
 import static org.firstinspires.ftc.teamcode.Constants.NECTAR_CLOSED;
+import static org.firstinspires.ftc.teamcode.Constants.NECTAR_FAST_SHOOTER_POWER;
+import static org.firstinspires.ftc.teamcode.Constants.NECTAR_IDLE_POWER;
 import static org.firstinspires.ftc.teamcode.Constants.NECTAR_OPEN;
 import static org.firstinspires.ftc.teamcode.Constants.POLLEN_CLOSED;
+import static org.firstinspires.ftc.teamcode.Constants.POLLEN_FAST_SHOOTER_POWER;
+import static org.firstinspires.ftc.teamcode.Constants.POLLEN_IDLE_POWER;
 import static org.firstinspires.ftc.teamcode.Constants.POLLEN_OPEN;
 import static org.firstinspires.ftc.teamcode.Constants.toleranceRPM;
+import static org.firstinspires.ftc.teamcode.mechanisms.PollenShooter.PollenShooterState.FAST;
+import static org.firstinspires.ftc.teamcode.mechanisms.PollenShooter.PollenShooterState.IDLE;
+import static org.firstinspires.ftc.teamcode.mechanisms.PollenShooter.PollenShooterState.MANUAL;
+import static org.firstinspires.ftc.teamcode.mechanisms.PollenShooter.PollenShooterState.STOPPED;
 
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
@@ -20,6 +28,8 @@ public class NectarShooter {
     private Servo nectarServo;
     private double nectarTicksPerRev;
     private double setpointRPM;
+    private NectarShooterState currentNectarShooterState = NectarShooterState.IDLE;
+    private NectarServoState currentNectarServoState = NectarServoState.CLOSED;
 
     public void init (HardwareMap hwMap){
         nectarMotor = hwMap.get(DcMotorEx.class, "nectarShooterMotor");
@@ -39,6 +49,21 @@ public class NectarShooter {
         // Have to convert from RPM to ticks per second
     }
 
+    public NectarServoState getCurrentNectarServoState(){
+        return currentNectarServoState;
+    }
+
+    public NectarShooterState getCurrentNectarShooterState(){
+        return currentNectarShooterState;
+    }
+
+    public void setNectarShooterState(NectarShooterState desiredState){
+        currentNectarShooterState = desiredState;
+    }
+    public void setNectarServoState(NectarServoState desiredState){
+        currentNectarServoState = desiredState;
+    }
+
     public void setNectarPower(double power){
         nectarMotor.setPower(power);
     }
@@ -51,18 +76,58 @@ public class NectarShooter {
         return (nectarMotor.getVelocity() / nectarTicksPerRev * 60);
     }
 
+    public double getNectarPower(){
+        return nectarMotor.getPower();
+    }
+
     public boolean isAtSetpointRPM(){
         return (Math.abs(setpointRPM - getNectarRPM()) <= toleranceRPM);
     }
 
     public void openNectarGate(){
-
         nectarServo.setPosition(NECTAR_OPEN);
     }
-
-    public void closePollenGate(){
+    public void closeNectarGate(){
         nectarServo.setPosition(NECTAR_CLOSED);
     }
+
+    public void update() {
+        switch (currentNectarServoState) {
+            case STOPPED:
+                setNectarPower(0);
+                break;
+            case IDLE:
+                setNectarPower(NECTAR_IDLE_POWER);
+                break;
+            case FAST:
+                setNectarPower(NECTAR_FAST_SHOOTER_POWER);
+                break;
+            case MANUAL:
+                break;
+        }
+
+        switch(currentNectarServoState){
+            case OPEN:
+                openNectarGate();
+                break;
+            case CLOSED:
+                closeNectarGate();
+                break;
+        }
+    }
+
+    public static enum NectarShooterState {
+        STOPPED,
+        IDLE,
+        FAST,
+        MANUAL
+    }
+
+    public static enum NectarServoState{
+        OPEN,
+        CLOSED
+    }
+
 
 
 

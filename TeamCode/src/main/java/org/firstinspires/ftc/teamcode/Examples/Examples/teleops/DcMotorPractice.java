@@ -1,9 +1,11 @@
 package org.firstinspires.ftc.teamcode.Examples.Examples.teleops;
 
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
 import org.firstinspires.ftc.teamcode.Examples.Examples.mechanisms.Combined;
 
+@Disabled
 public class DcMotorPractice extends OpMode {
     Combined bench = new Combined();
 

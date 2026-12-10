@@ -2,8 +2,14 @@ package org.firstinspires.ftc.teamcode.mechanisms;
 
 import static org.firstinspires.ftc.teamcode.Constants.IDLE_RPM;
 import static org.firstinspires.ftc.teamcode.Constants.POLLEN_CLOSED;
+import static org.firstinspires.ftc.teamcode.Constants.POLLEN_FAST_SHOOTER_POWER;
+import static org.firstinspires.ftc.teamcode.Constants.POLLEN_IDLE_POWER;
 import static org.firstinspires.ftc.teamcode.Constants.POLLEN_OPEN;
 import static org.firstinspires.ftc.teamcode.Constants.toleranceRPM;
+import static org.firstinspires.ftc.teamcode.mechanisms.PollenShooter.PollenShooterState.FAST;
+import static org.firstinspires.ftc.teamcode.mechanisms.PollenShooter.PollenShooterState.IDLE;
+import static org.firstinspires.ftc.teamcode.mechanisms.PollenShooter.PollenShooterState.MANUAL;
+import static org.firstinspires.ftc.teamcode.mechanisms.PollenShooter.PollenShooterState.STOPPED;
 
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
@@ -18,6 +24,10 @@ public class PollenShooter {
     private Servo pollenServo;
     private double pollenTicksPerRev;
     private double setpointRPM;
+
+    private PollenShooterState currentPollenShooterState = PollenShooterState.IDLE;
+
+    private PollenServoState currentPollenServoState = PollenServoState.CLOSED;
 
 
     public void init(HardwareMap hwMap) {
@@ -38,16 +48,35 @@ public class PollenShooter {
         // Have to convert from RPM to ticks per second
     }
 
-    public void idleSpeed() {
-        setPollenRPM(IDLE_RPM);
+    public void setPollenPower(double power){
+        pollenMotor.setPower(power);
     }
 
+    public PollenServoState getCurrentPollenServoState(){
+        return currentPollenServoState;
+    }
+
+    public PollenShooterState getCurrentPollenShooterState(){
+        return currentPollenShooterState;
+    }
+
+    public void setPollenServoState(PollenServoState desiredState){
+        currentPollenServoState = desiredState;
+    }
+
+    public void setPollenShooterState(PollenShooterState desiredState){
+        currentPollenShooterState = desiredState;
+    }
     public void stopPollenMotor() {
         pollenMotor.setVelocity(0);
     }
 
     public double getPollenRPM() {
         return (pollenMotor.getVelocity() / pollenTicksPerRev * 60);
+    }
+
+    public double getPollenPower(){
+        return pollenMotor.getPower();
     }
 
     public boolean isAtSetpointRPM() {
@@ -61,38 +90,44 @@ public class PollenShooter {
     public void closePollenGate() {
         pollenServo.setPosition(POLLEN_CLOSED);
     }
-}
 
-    /* public void update(){
-        switch (currentState){
+
+    public void update() {
+        switch (currentPollenShooterState) {
             case STOPPED:
-                stopPollenMotor();
-                closePollenGate();
+                setPollenPower(0);
                 break;
             case IDLE:
-                idleSpeed();
-                closePollenGate();
+                setPollenPower(POLLEN_IDLE_POWER);
                 break;
-            case SPINNING_UP:
-                setPollenRPM(2000);
-                closePollenGate();
-                if (isAtSetpointRPM()) {
-                    currentState = PShooterState.SHOOTING;
-                }
+            case FAST:
+                setPollenPower(POLLEN_FAST_SHOOTER_POWER);
                 break;
-            case SHOOTING:
-                if (!isAtSetpointRPM()){
-                    currentState = PShooterState.SPINNING_UP;
-                }
+            case MANUAL:
+                break;
+        }
+
+        switch(currentPollenServoState){
+            case OPEN:
                 openPollenGate();
+                break;
+            case CLOSED:
+                closePollenGate();
                 break;
         }
     }
 
-    public static enum PShooterState{
+    public static enum PollenShooterState {
         STOPPED,
         IDLE,
-        SPINNING_UP,
-        SHOOTING,
-    } */
+        FAST,
+        MANUAL
+    }
+
+    public static enum PollenServoState{
+        OPEN,
+        CLOSED
+    }
+
+}
 

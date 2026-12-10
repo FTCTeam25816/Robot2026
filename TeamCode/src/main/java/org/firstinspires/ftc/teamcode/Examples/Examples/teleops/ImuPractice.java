@@ -1,10 +1,12 @@
 package org.firstinspires.ftc.teamcode.Examples.Examples.teleops;
 
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.teamcode.Examples.Examples.mechanisms.ImuEx;
 
+@Disabled
 public class ImuPractice extends OpMode {
 
     ImuEx bench = new ImuEx();

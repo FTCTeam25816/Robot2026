@@ -21,6 +21,9 @@ public class Elevator {
     private Servo pollenSideServo;    // the right is the pollen out
     private DigitalChannel elevatorSensor;
 
+    private NectarSideServoState currentNState = NectarSideServoState.CLOSED;
+    private PollenSideServoState currentPState = PollenSideServoState.CLOSED;
+
     public void init(HardwareMap hwMap){
 
         // For Movement
@@ -36,7 +39,7 @@ public class Elevator {
         nectarSideServo.scaleRange(NECTAR_SIDE_OPEN, NECTAR_SIDE_CLOSED);
         pollenSideServo.scaleRange(POLLEN_SIDE_OPEN, POLLEN_SIDE_CLOSED);
 
-        // Magnetic Limit Swithc
+        // Magnetic Limit Switch
 
        // elevatorSensor = hwMap.get(DigitalChannel.class, "magneticLimitSwitch");
     }
@@ -46,13 +49,6 @@ public class Elevator {
     public void setElevatorPower(double power){
         rightElevatorServo.setPower(power);
         leftElevatorServo.setPower(power);
-    }
-    public void raise(){
-        setElevatorPower(0.8);
-    }
-
-    public void lower(){
-        setElevatorPower(-0.8);
     }
 
     // Gate Methods
@@ -72,9 +68,55 @@ public class Elevator {
         pollenSideServo.setPosition(POLLEN_SIDE_CLOSED);
     }
 
+    public void setNectarSideServoState(NectarSideServoState desiredState){
+        currentNState = desiredState;
+    }
 
-    // Magnetic Limit Switch
+    public void setPollenSideServoState(PollenSideServoState desiredState){
+        currentPState = desiredState;
+    }
+
+    public NectarSideServoState getNectarSideServoState(){
+        return currentNState;
+    }
+
+    public PollenSideServoState getPollenSideServoState(){
+        return currentPState;
+    }
+
+    public void update(){
+        switch(currentNState){
+            case OPEN:
+                openNectarSideServo();
+                break;
+            case CLOSED:
+                closeNectarSideServo();
+                break;
+        }
+
+        switch(currentPState){
+            case OPEN:
+                openPollenSideServo();
+                break;
+            case CLOSED:
+                closePollenSideServo();
+                break;
+        }
+    }
+    /* Magnetic Limit Switch
     public boolean isElevatorAtBottom(){
         return !elevatorSensor.getState();
     }
+     */
+
+    public static enum NectarSideServoState{
+        OPEN,
+        CLOSED
+    }
+    public static enum PollenSideServoState{
+        OPEN,
+        CLOSED
+    }
 }
+
+
