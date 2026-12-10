@@ -84,6 +84,15 @@ public class Elevator {
         return currentPState;
     }
 
+    public double getRightElevatorPower(){
+        return rightElevatorServo.getPower();
+    }
+    public double getLeftElevatorPower(){
+        return leftElevatorServo.getPower();
+    }
+
+
+
     public void update(){
         switch(currentNState){
             case OPEN:

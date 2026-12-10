@@ -61,6 +61,7 @@ public class TeleOp extends OpMode {
         }
 
         intake.update();
+        telemetry.addLine("INTAKE");
         telemetry.addData("Current Intake State", intake.getCurrentIntakeState());
         telemetry.addData("Left Intake Power", intake.getLeftIntakePower());
         telemetry.addData("Right Intake Power", intake.getRightIntakePower());
@@ -84,6 +85,7 @@ public class TeleOp extends OpMode {
             }
         }
         nectarShooter.update();
+        telemetry.addLine("NECTAR_SHOOTER");
         telemetry.addData("Current Nectar Shooter State",nectarShooter.getCurrentNectarShooterState());
         telemetry.addData("Current Nectar Servo State",nectarShooter.getCurrentNectarServoState());
         telemetry.addData("Pollen Power", nectarShooter.getNectarPower());
@@ -107,13 +109,44 @@ public class TeleOp extends OpMode {
             }
         }
         pollenShooter.update();
+        telemetry.addLine("POLLEN_SHOOTER");
         telemetry.addData("Current Pollen Shooter State",pollenShooter.getCurrentPollenShooterState());
         telemetry.addData("Current Pollen Servo State",pollenShooter.getCurrentPollenServoState());
         telemetry.addData("Pollen Power", pollenShooter.getPollenPower());
 
         // Elevator
+        double elevatorPower = -gamepad2.left_stick_y;
+        if (Math.abs(elevatorPower) > 0.08){
+            elevator.setElevatorPower(elevatorPower);
+        }
 
-        double elevatorPower = 0;
+        if (gamepad2.dpadRightWasPressed()){
+            if (elevator.getPollenSideServoState() == Elevator.PollenSideServoState.CLOSED){
+                elevator.setPollenSideServoState(Elevator.PollenSideServoState.OPEN);
+            }
+            if (elevator.getPollenSideServoState() == Elevator.PollenSideServoState.OPEN){
+                elevator.setPollenSideServoState(Elevator.PollenSideServoState.CLOSED);
+            }
+        }
+        if (gamepad2.dpadLeftWasPressed()){
+            if (elevator.getNectarSideServoState() == Elevator.NectarSideServoState.CLOSED){
+                elevator.setNectarSideServoState(Elevator.NectarSideServoState.OPEN);
+            }
+            if (elevator.getNectarSideServoState() == Elevator.NectarSideServoState.OPEN){
+                elevator.setNectarSideServoState(Elevator.NectarSideServoState.CLOSED);
+            }
+        }
+
+        elevator.update();
+
+
+        telemetry.addLine("ELEVATOR");
+        telemetry.addData("Nectar Side Servo State (RIGHT)", elevator.getNectarSideServoState());
+        telemetry.addData("Pollen Side Servo State (LEFT)", elevator.getPollenSideServoState());
+        telemetry.addData("Right Elevator Servo Power", elevator.getRightElevatorPower());
+        telemetry.addData("Left Elevator Servo Power", elevator.getLeftElevatorPower());
+
+
 
     }
 
@@ -127,6 +160,10 @@ public class TeleOp extends OpMode {
         pollenShooter.setPollenShooterState(PollenShooter.PollenShooterState.STOPPED);
         pollenShooter.setPollenServoState(PollenShooter.PollenServoState.CLOSED);
         pollenShooter.update();
+        elevator.setNectarSideServoState(Elevator.NectarSideServoState.CLOSED);
+        elevator.setPollenSideServoState(Elevator.PollenSideServoState.CLOSED);
+        elevator.update();
+
 
     }
 
