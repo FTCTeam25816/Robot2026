@@ -84,6 +84,14 @@ public class Elevator {
         return currentPState;
     }
 
+    public double getNectarSideServoPos(){
+        return nectarSideServo.getPosition();
+    }
+
+    public double getPollenSideServoPos(){
+        return pollenSideServo.getPosition();
+    }
+
     public double getRightElevatorPower(){
         return rightElevatorServo.getPower();
     }

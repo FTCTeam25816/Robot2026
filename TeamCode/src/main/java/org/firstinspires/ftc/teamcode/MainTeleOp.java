@@ -13,7 +13,7 @@ import org.firstinspires.ftc.teamcode.mechanisms.PollenShooter;
 // Gamepad1 is for driving and intaking
 // Gamepad2 is for sorting and scoring
 @com.qualcomm.robotcore.eventloop.opmode.TeleOp
-public class TeleOp extends OpMode {
+public class MainTeleOp extends OpMode {
     MecanumDrive drive = new MecanumDrive();
     private double forward, strafe, rotate;
     Intake intake = new Intake();
@@ -35,7 +35,7 @@ public class TeleOp extends OpMode {
     @Override
     public void loop(){
         // Drive
-        forward = -gamepad1.left_stick_y;
+        forward = gamepad1.left_stick_y;
         strafe = gamepad1.left_stick_x;
         rotate = gamepad1.right_stick_x;
 
@@ -89,6 +89,7 @@ public class TeleOp extends OpMode {
         telemetry.addLine("NECTAR_SHOOTER");
         telemetry.addData("Current Nectar Shooter State",nectarShooter.getCurrentNectarShooterState());
         telemetry.addData("Current Nectar Servo State",nectarShooter.getCurrentNectarServoState());
+        telemetry.addData("Nectar Servo Requested Pos", nectarShooter.getNectarServoPos());
         telemetry.addData("Pollen Power", nectarShooter.getNectarPower());
         telemetry.addLine(" ");
 
@@ -114,11 +115,12 @@ public class TeleOp extends OpMode {
         telemetry.addLine("POLLEN_SHOOTER");
         telemetry.addData("Current Pollen Shooter State",pollenShooter.getCurrentPollenShooterState());
         telemetry.addData("Current Pollen Servo State",pollenShooter.getCurrentPollenServoState());
+        telemetry.addData("Pollen Servo Requested Pos", pollenShooter.getPollenServoPos());
         telemetry.addData("Pollen Power", pollenShooter.getPollenPower());
         telemetry.addLine(" ");
 
         // Elevator
-        double elevatorPower = -gamepad2.left_stick_y;
+        double elevatorPower = -gamepad2.right_stick_y;
         if (Math.abs(elevatorPower) > 0.08){
             elevator.setElevatorPower(elevatorPower);
         }
@@ -145,7 +147,9 @@ public class TeleOp extends OpMode {
 
         telemetry.addLine("ELEVATOR");
         telemetry.addData("Nectar Side Servo State (RIGHT)", elevator.getNectarSideServoState());
+        telemetry.addData("Nectar Side Servo Requested Pos", elevator.getNectarSideServoPos());
         telemetry.addData("Pollen Side Servo State (LEFT)", elevator.getPollenSideServoState());
+        telemetry.addData("Pollen Side Servo Requested Pos", elevator.getPollenSideServoPos());
         telemetry.addData("Right Elevator Servo Power", elevator.getRightElevatorPower());
         telemetry.addData("Left Elevator Servo Power", elevator.getLeftElevatorPower());
 

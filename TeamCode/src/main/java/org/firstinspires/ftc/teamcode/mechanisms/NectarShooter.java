@@ -73,6 +73,10 @@ public class NectarShooter {
         return nectarMotor.getPower();
     }
 
+    public double getNectarServoPos(){
+        return nectarServo.getPosition();
+    }
+
     public boolean isAtSetpointRPM(){
         return (Math.abs(setpointRPM - getNectarRPM()) <= toleranceRPM);
     }
