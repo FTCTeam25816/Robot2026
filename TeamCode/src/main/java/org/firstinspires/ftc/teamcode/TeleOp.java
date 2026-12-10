@@ -8,11 +8,11 @@ import org.firstinspires.ftc.teamcode.mechanisms.MecanumDrive;
 import org.firstinspires.ftc.teamcode.mechanisms.NectarShooter;
 import org.firstinspires.ftc.teamcode.mechanisms.PollenShooter;
 
-@com.qualcomm.robotcore.eventloop.opmode.TeleOp
+
 
 // Gamepad1 is for driving and intaking
 // Gamepad2 is for sorting and scoring
-
+@com.qualcomm.robotcore.eventloop.opmode.TeleOp
 public class TeleOp extends OpMode {
     MecanumDrive drive = new MecanumDrive();
     private double forward, strafe, rotate;
