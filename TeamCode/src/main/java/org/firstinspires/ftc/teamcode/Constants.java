@@ -15,14 +15,14 @@ public class Constants {
 
     // Gate Constants
 
-    public static final double NECTAR_OPEN = 0;
-    public static final double NECTAR_CLOSED = 0;
-    public static final double POLLEN_OPEN = 0;
-    public static final double POLLEN_CLOSED = 0;
-    public static final double ELEVATOR_ENTRANCE_OPEN = 0;
-    public static final double ELEVATOR_ENTRANCE_CLOSED = 0;
-    public static final double ELEVATOR_EXIT_OPEN = 0;
-    public static final double ELEVATOR_EXIT_CLOSED = 0;
+    public static final double NECTAR_OPEN = 0.80; // forward
+    public static final double NECTAR_CLOSED = 1.0;
+    public static final double POLLEN_OPEN = 0.60; // forward?
+    public static final double POLLEN_CLOSED = 0.71;
+    public static final double POLLEN_SIDE_CLOSED = 0.68; // forward
+    public static final double POLLEN_SIDE_OPEN = 0.45;
+    public static final double NECTAR_SIDE_CLOSED = 0.13; //forward
+    public static final double NECTAR_SIDE_OPEN = 0.29;
 
 
     // Elevator Constants

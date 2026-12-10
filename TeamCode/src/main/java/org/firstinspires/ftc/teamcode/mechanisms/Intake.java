@@ -25,7 +25,8 @@ public class Intake {
         leftMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
         rightMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
 
-        // leftMotor.setDirection(DcMotor.Direction.REVERSE); // Either need to reverse the left or right
+        rightMotor.setDirection(DcMotor.Direction.REVERSE); // Either need to reverse the left or right
+        // Confirmed with testing
     }
 
     public void setIntakePower(double power){

@@ -1,9 +1,9 @@
 package org.firstinspires.ftc.teamcode.mechanisms;
 
-import static org.firstinspires.ftc.teamcode.Constants.ELEVATOR_ENTRANCE_CLOSED;
-import static org.firstinspires.ftc.teamcode.Constants.ELEVATOR_ENTRANCE_OPEN;
-import static org.firstinspires.ftc.teamcode.Constants.ELEVATOR_EXIT_CLOSED;
-import static org.firstinspires.ftc.teamcode.Constants.ELEVATOR_EXIT_OPEN;
+import static org.firstinspires.ftc.teamcode.Constants.NECTAR_SIDE_CLOSED;
+import static org.firstinspires.ftc.teamcode.Constants.NECTAR_SIDE_OPEN;
+import static org.firstinspires.ftc.teamcode.Constants.POLLEN_SIDE_CLOSED;
+import static org.firstinspires.ftc.teamcode.Constants.POLLEN_SIDE_OPEN;
 
 import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
@@ -15,37 +15,37 @@ public class Elevator {
 
     // Still need to figure out if we are using a touch sensor or some kind of limit switch
 
-    private CRServo elevatorServo1;
-    private CRServo elevatorServo2;
-    private Servo elevatorEntranceServo;
-    private Servo elevatorExitServo;
+    private CRServo rightElevatorServo;
+    private CRServo leftElevatorServo;
+    private Servo nectarSideServo; // the left is the nectar out
+    private Servo pollenSideServo;    // the right is the pollen out
     private DigitalChannel elevatorSensor;
 
     public void init(HardwareMap hwMap){
 
         // For Movement
-        elevatorServo1 = hwMap.get(CRServo.class, "elevatorMotor1");
-        elevatorServo2 = hwMap.get(CRServo.class, "elevatorMotor2");
+        rightElevatorServo = hwMap.get(CRServo.class, "rightElevatorServo");
+        leftElevatorServo = hwMap.get(CRServo.class, "leftElevatorServo");
 
         // elevatorMotor1.setDirection(DcMotorSimple.Direction.REVERSE);
         // elevatorMotor2.setDirection(DcMotorSimple.Direction.REVERSE);
 
         // For GATES
-        elevatorEntranceServo = hwMap.get(Servo.class, "elevatorEntranceServo");
-        elevatorExitServo = hwMap.get(Servo.class, "elevatorExitServo");
-        elevatorEntranceServo.scaleRange(ELEVATOR_ENTRANCE_OPEN, ELEVATOR_ENTRANCE_CLOSED);
-        elevatorExitServo.scaleRange(ELEVATOR_EXIT_OPEN, ELEVATOR_EXIT_CLOSED);
+        nectarSideServo = hwMap.get(Servo.class, "nectarSideServo");
+        pollenSideServo = hwMap.get(Servo.class, "pollenSideServo");
+        nectarSideServo.scaleRange(NECTAR_SIDE_OPEN, NECTAR_SIDE_CLOSED);
+        pollenSideServo.scaleRange(POLLEN_SIDE_OPEN, POLLEN_SIDE_CLOSED);
 
         // Magnetic Limit Swithc
 
-        elevatorSensor = hwMap.get(DigitalChannel.class, "magneticLimitSwitch");
+       // elevatorSensor = hwMap.get(DigitalChannel.class, "magneticLimitSwitch");
     }
 
 
     // Elevator Movement Methods
     public void setElevatorPower(double power){
-        elevatorServo1.setPower(power);
-        elevatorServo2.setPower(power);
+        rightElevatorServo.setPower(power);
+        leftElevatorServo.setPower(power);
     }
     public void raise(){
         setElevatorPower(0.8);
@@ -56,20 +56,20 @@ public class Elevator {
     }
 
     // Gate Methods
-    public void openElevatorEntranceGate(){
-        elevatorEntranceServo.setPosition(ELEVATOR_ENTRANCE_OPEN);
+    public void openNectarSideServo(){
+        nectarSideServo.setPosition(NECTAR_SIDE_OPEN);
     }
 
-    public void closeElevatorEntranceGate(){
-        elevatorEntranceServo.setPosition(ELEVATOR_ENTRANCE_CLOSED);
+    public void closeNectarSideServo(){
+        nectarSideServo.setPosition(NECTAR_SIDE_CLOSED);
     }
 
-    public void openElevatorExitGate(){
-        elevatorExitServo.setPosition(ELEVATOR_EXIT_OPEN);
+    public void openPollenSideServo(){
+        pollenSideServo.setPosition(POLLEN_SIDE_OPEN);
     }
 
-    public void closeElevatorExitGate(){
-        elevatorExitServo.setPosition(ELEVATOR_EXIT_CLOSED);
+    public void closePollenSideServo(){
+        pollenSideServo.setPosition(POLLEN_SIDE_CLOSED);
     }
 
 

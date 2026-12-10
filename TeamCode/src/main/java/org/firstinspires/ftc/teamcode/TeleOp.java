@@ -18,7 +18,6 @@ public class TeleOp extends OpMode {
     private double forward, strafe, rotate;
     Intake intake = new Intake();
     PollenShooter pollenShooter = new PollenShooter();
-
     NectarShooter nectarShooter = new NectarShooter();
     Elevator elevator = new Elevator();
 

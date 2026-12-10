@@ -8,11 +8,12 @@ import com.qualcomm.robotcore.hardware.Servo;
 public class ServoTuner extends OpMode {
     private Servo testServo;
     private String directionState = "Forward";
-    private double targetPosition = 0;
+    private double targetPosition = 0.5;
+    private double positionAccordingToServo;
 
     @Override
     public void init(){
-        testServo = hardwareMap.get(Servo.class, "nectarServo");
+        testServo = hardwareMap.get(Servo.class, "nectarSideServo");
     }
 
     @Override
@@ -23,6 +24,7 @@ public class ServoTuner extends OpMode {
                 testServo.setDirection(Servo.Direction.REVERSE);
             }
             else {
+                directionState = "Forward";
                 testServo.setDirection(Servo.Direction.FORWARD);
             }
         }
@@ -40,9 +42,18 @@ public class ServoTuner extends OpMode {
             targetPosition -= 0.01;
         }
 
+        if (targetPosition < 0){
+            targetPosition = 0;
+        }
+        else if (targetPosition > 1.0){
+            targetPosition = 1;
+        }
+
         testServo.setPosition(targetPosition);
+        positionAccordingToServo = testServo.getPosition();
 
         telemetry.addData("Current Target Position", targetPosition);
+        telemetry.addData("Position According to Servo", positionAccordingToServo);
         telemetry.addData("Current Direction", directionState);
         telemetry.addLine("Use right trigger to change direction");
         telemetry.addLine("R/L DPad for 0.1");

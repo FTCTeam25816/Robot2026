@@ -11,6 +11,7 @@ public class FlywheelTuner extends OpMode {
 
     double ticksPerRev;
 
+    double power;
     // RPM
     private double highRPM = 1500;
     private double lowRPM = 900;
@@ -82,13 +83,15 @@ public class FlywheelTuner extends OpMode {
         flywheelMotor.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, pidfCoefficients);
 
         // set velocity
-        flywheelMotor.setVelocity(curTargetRPM * ticksPerRev / 60);
+        power = curTargetRPM * ticksPerRev / 60;
+        flywheelMotor.setVelocity(power);
         double curRPM = flywheelMotor.getVelocity() / ticksPerRev * 60;
         double error = curTargetRPM - curRPM;
 
         telemetry.addData("Current Direction (Use Right Trigger)", directionState);
         telemetry.addData("Target RPM", curTargetRPM);
         telemetry.addData("Current RPM", "%.2f", curRPM);
+        telemetry.addData("Current Power", "%.2f",power);
         telemetry.addData("Error", "%.2f", curRPM);
         telemetry.addData("Error", "%.2f", error);
         telemetry.addData("Tuning P", "%.4f (DPad U/D)", P);

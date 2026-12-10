@@ -15,10 +15,10 @@ public class MecanumDrive {
     public void init(HardwareMap hwMap){
 
         // MAKE SURE TO CHANGE NAMES
-        frontLeftMotor = hwMap.get(DcMotor.class, "driveMotor1");
-        backLeftMotor = hwMap.get(DcMotor.class, "driveMotor2");
-        frontRightMotor = hwMap.get(DcMotor.class, "driveMotor3");
-        backRightMotor = hwMap.get(DcMotor.class, "driveMotor4");
+        frontLeftMotor = hwMap.get(DcMotor.class, "frontLeftDriveMotor");
+        backLeftMotor = hwMap.get(DcMotor.class, "backLeftDriveMotor");
+        frontRightMotor = hwMap.get(DcMotor.class, "frontRightDriveMotor");
+        backRightMotor = hwMap.get(DcMotor.class, "backRightDriveMotor");
 
         // frontLeftMotor.setDirection(DcMotor.Direction.REVERSE);
         // backLeftMotor.setDirection(DcMotor.Direction.REVERSE);
@@ -32,7 +32,7 @@ public class MecanumDrive {
 
         RevHubOrientationOnRobot RevOrientation = new RevHubOrientationOnRobot(
                 RevHubOrientationOnRobot.LogoFacingDirection.UP,
-                RevHubOrientationOnRobot.UsbFacingDirection.RIGHT
+                RevHubOrientationOnRobot.UsbFacingDirection.LEFT
         ); // MUST CHANGE USB ORIENTATION
 
         imu.initialize(new IMU.Parameters(RevOrientation));

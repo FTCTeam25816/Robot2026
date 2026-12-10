@@ -55,12 +55,19 @@ public class IntakeTuner extends OpMode {
             targetPower += stepSizes[stepIndex];
         }
 
+        intake.setIntakePower(targetPower);
+
 
         telemetry.addData("Right Direction State (Right Trigger)", rightMotorDirectionState);
         telemetry.addData("Left Direction State (Left Trigger)", leftMotorDirectionState);
         telemetry.addData("Target Power (R/L DPad)", targetPower);
         telemetry.addData("Step Size", "%.4f (B Button)", stepSizes[stepIndex]);
 
+    }
+
+    @Override
+    public void stop(){
+        intake.setIntakePower(0);
     }
 
 }

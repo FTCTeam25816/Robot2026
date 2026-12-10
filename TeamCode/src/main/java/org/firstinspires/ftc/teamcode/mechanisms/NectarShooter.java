@@ -8,6 +8,7 @@ import static org.firstinspires.ftc.teamcode.Constants.toleranceRPM;
 
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
 
@@ -21,13 +22,13 @@ public class NectarShooter {
     private double setpointRPM;
 
     public void init (HardwareMap hwMap){
-        nectarMotor = hwMap.get(DcMotorEx.class, "nectarMotor");
+        nectarMotor = hwMap.get(DcMotorEx.class, "nectarShooterMotor");
         nectarMotor.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
         nectarMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
         nectarMotor.setDirection(DcMotorEx.Direction.REVERSE); // CHANGE DIRECTION
         nectarTicksPerRev = nectarMotor.getMotorType().getTicksPerRev();
 
-        nectarServo = hwMap.get(Servo.class, "nectarServo");
+        nectarServo = hwMap.get(Servo.class, "nectarShooterServo");
         // nectarServo.setDirection(Servo.Direction.REVERSE);
         nectarServo.scaleRange(POLLEN_OPEN, POLLEN_OPEN);
     }
@@ -36,6 +37,10 @@ public class NectarShooter {
         setpointRPM = rpm;
         nectarMotor.setVelocity(rpm * nectarTicksPerRev / 60);
         // Have to convert from RPM to ticks per second
+    }
+
+    public void setNectarPower(double power){
+        nectarMotor.setPower(power);
     }
 
     public void stopNectarMotor(){
@@ -58,6 +63,7 @@ public class NectarShooter {
     public void closePollenGate(){
         nectarServo.setPosition(NECTAR_CLOSED);
     }
+
 
 
 }

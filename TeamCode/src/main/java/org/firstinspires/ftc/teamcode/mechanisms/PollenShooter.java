@@ -21,13 +21,13 @@ public class PollenShooter {
 
 
     public void init(HardwareMap hwMap) {
-        pollenMotor = hwMap.get(DcMotorEx.class, "pollenMotor");
+        pollenMotor = hwMap.get(DcMotorEx.class, "pollenShooterMotor");
         pollenMotor.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
         pollenMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
         pollenMotor.setDirection(DcMotorEx.Direction.REVERSE); // CHANGE DIRECTION
         pollenTicksPerRev = pollenMotor.getMotorType().getTicksPerRev();
 
-        pollenServo = hwMap.get(Servo.class, "pollenServo");
+        pollenServo = hwMap.get(Servo.class, "pollenShooterServo");
         // pollenServo.setDirection(Servo.Direction.REVERSE);
         pollenServo.scaleRange(POLLEN_OPEN, POLLEN_OPEN);
     }
