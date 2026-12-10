@@ -20,8 +20,8 @@ public class MecanumDrive {
         frontRightMotor = hwMap.get(DcMotor.class, "frontRightDriveMotor");
         backRightMotor = hwMap.get(DcMotor.class, "backRightDriveMotor");
 
-        // frontLeftMotor.setDirection(DcMotor.Direction.REVERSE);
-        // backLeftMotor.setDirection(DcMotor.Direction.REVERSE);
+        frontLeftMotor.setDirection(DcMotor.Direction.REVERSE);
+        backLeftMotor.setDirection(DcMotor.Direction.REVERSE);
 
         frontLeftMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         backLeftMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);

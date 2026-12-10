@@ -13,9 +13,9 @@ public class Constants {
     public static final double FAST_SHOOTER_RPM = 1500;
     public static final double IDLE_RPM = 900;
 
-    public static final double POLLEN_IDLE_POWER = 0.2;
+    public static final double POLLEN_IDLE_POWER = 0.3;
     public static final double POLLEN_FAST_SHOOTER_POWER = 0.8;
-    public static final double NECTAR_IDLE_POWER = 0.2;
+    public static final double NECTAR_IDLE_POWER = 0.3;
     public static final double NECTAR_FAST_SHOOTER_POWER = 0.8;
 
     // Gate Constants

@@ -78,6 +78,10 @@ public class PollenShooter {
         return pollenMotor.getPower();
     }
 
+    public double getPollenServoPos(){
+        return pollenServo.getPosition();
+    }
+
     public boolean isAtSetpointRPM() {
         return (Math.abs(setpointRPM - getPollenRPM()) <= toleranceRPM);
     }
