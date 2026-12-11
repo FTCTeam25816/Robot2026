@@ -38,7 +38,6 @@ public class PollenShooter {
 
         pollenServo = hwMap.get(Servo.class, "pollenShooterServo");
         // pollenServo.setDirection(Servo.Direction.REVERSE);
-        pollenServo.scaleRange(POLLEN_OPEN, POLLEN_CLOSED);
     }
 
     public void setPollenRPM(double rpm) {
@@ -86,6 +85,9 @@ public class PollenShooter {
         return (Math.abs(setpointRPM - getPollenRPM()) <= toleranceRPM);
     }
 
+    public void setPollenServoPos(double pos){
+        pollenServo.setPosition(pos);
+    }
     public void openPollenGate() {
         pollenServo.setPosition(POLLEN_OPEN);
     }

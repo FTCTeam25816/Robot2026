@@ -14,6 +14,8 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
 
 
+// For nectar from 2 blocks away, 0.71 power
+
 // All speed is done in terms of RPM
 // The default is encoder ticks per second
 public class NectarShooter {
@@ -33,7 +35,6 @@ public class NectarShooter {
 
         nectarServo = hwMap.get(Servo.class, "nectarShooterServo");
         // nectarServo.setDirection(Servo.Direction.REVERSE);
-        nectarServo.scaleRange(NECTAR_OPEN, NECTAR_CLOSED);
     }
 
     public void setNectarRPM (double rpm){
@@ -81,6 +82,9 @@ public class NectarShooter {
         return (Math.abs(setpointRPM - getNectarRPM()) <= toleranceRPM);
     }
 
+    public void setNectarServoPos(double pos){
+        nectarServo.setPosition(pos);
+    }
     public void openNectarGate(){
         nectarServo.setPosition(NECTAR_OPEN);
     }

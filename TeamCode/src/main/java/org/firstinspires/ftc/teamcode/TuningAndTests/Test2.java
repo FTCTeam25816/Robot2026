@@ -14,7 +14,6 @@ import org.firstinspires.ftc.teamcode.mechanisms.PollenShooter;
 // Gamepad2 is for sorting and scoring
 
 public class Test2 extends OpMode {
-
     PollenShooter pollenShooter = new PollenShooter();
     NectarShooter nectarShooter = new NectarShooter();
     Elevator elevator = new Elevator();
@@ -30,17 +29,9 @@ public class Test2 extends OpMode {
 
     @Override
     public void loop(){
-
-
         // Pollen Shooter
-        if (gamepad2.aWasPressed()){
-            if (nectarShooter.getCurrentNectarShooterState() == NectarShooter.NectarShooterState.IDLE){
-                nectarShooter.setNectarShooterState(NectarShooter.NectarShooterState.FAST);
-            }
-            else if (nectarShooter.getCurrentNectarShooterState() == NectarShooter.NectarShooterState.FAST){
-                nectarShooter.setNectarShooterState(NectarShooter.NectarShooterState.IDLE);
-            }
-        }
+        pollenShooter.setPollenShooterState(PollenShooter.PollenShooterState.STOPPED);
+        nectarShooter.setNectarShooterState(NectarShooter.NectarShooterState.STOPPED);
 
         if (gamepad2.bWasPressed()){
             if (nectarShooter.getCurrentNectarServoState() == NectarShooter.NectarServoState.CLOSED){
@@ -52,21 +43,12 @@ public class Test2 extends OpMode {
         }
         nectarShooter.update();
         telemetry.addLine("NECTAR_SHOOTER");
-        telemetry.addData("Current Nectar Shooter State",nectarShooter.getCurrentNectarShooterState());
         telemetry.addData("Current Nectar Servo State",nectarShooter.getCurrentNectarServoState());
-        telemetry.addData("Pollen Power", nectarShooter.getNectarPower());
+        telemetry.addData("Current Nectar Servo Request Pos", nectarShooter.getNectarServoPos());
         telemetry.addLine("");
 
-        // Nectar Shooter
-        if (gamepad2.xWasPressed()){
-            if (pollenShooter.getCurrentPollenShooterState() == PollenShooter.PollenShooterState.IDLE){
-                pollenShooter.setPollenShooterState(PollenShooter.PollenShooterState.FAST);
-            }
-            else if (pollenShooter.getCurrentPollenShooterState() == PollenShooter.PollenShooterState.FAST){
-                pollenShooter.setPollenShooterState(PollenShooter.PollenShooterState.IDLE);
-            }
-        }
 
+        // Nectar Shooter
         if (gamepad2.yWasPressed()){
             if (pollenShooter.getCurrentPollenServoState() == PollenShooter.PollenServoState.CLOSED){
                 pollenShooter.setPollenServoState(PollenShooter.PollenServoState.OPEN);
@@ -77,14 +59,16 @@ public class Test2 extends OpMode {
         }
         pollenShooter.update();
         telemetry.addLine("POLLEN_SHOOTER");
-        telemetry.addData("Current Pollen Shooter State",pollenShooter.getCurrentPollenShooterState());
         telemetry.addData("Current Pollen Servo State",pollenShooter.getCurrentPollenServoState());
-        telemetry.addData("Pollen Power", pollenShooter.getPollenPower());
+        telemetry.addData("Current Pollen Servo Request Pos", pollenShooter.getPollenServoPos());
         telemetry.addLine("");
 
         // Elevator
         double elevatorPower = -gamepad2.left_stick_y;
-        if (Math.abs(elevatorPower) > 0.08){
+        if (Math.abs(elevatorPower) < 0.08){
+            elevator.setElevatorPower(0);
+        }
+        else {
             elevator.setElevatorPower(elevatorPower);
         }
 
@@ -96,6 +80,7 @@ public class Test2 extends OpMode {
                 elevator.setPollenSideServoState(Elevator.PollenSideServoState.CLOSED);
             }
         }
+
         if (gamepad2.dpadLeftWasPressed()){
             if (elevator.getNectarSideServoState() == Elevator.NectarSideServoState.CLOSED){
                 elevator.setNectarSideServoState(Elevator.NectarSideServoState.OPEN);
@@ -104,13 +89,14 @@ public class Test2 extends OpMode {
                 elevator.setNectarSideServoState(Elevator.NectarSideServoState.CLOSED);
             }
         }
-
         elevator.update();
 
 
         telemetry.addLine("ELEVATOR");
         telemetry.addData("Nectar Side Servo State (RIGHT)", elevator.getNectarSideServoState());
         telemetry.addData("Pollen Side Servo State (LEFT)", elevator.getPollenSideServoState());
+        telemetry.addData("Pollen Side Servo Pos (LEFT)", elevator.getPollenSideServoPos());
+        telemetry.addData("Nectar Side Servo Pos (LEFT)", elevator.getNectarSideServoPos());
         telemetry.addData("Right Elevator Servo Power", elevator.getRightElevatorPower());
         telemetry.addData("Left Elevator Servo Power", elevator.getLeftElevatorPower());
 
@@ -129,6 +115,8 @@ public class Test2 extends OpMode {
         elevator.setNectarSideServoState(Elevator.NectarSideServoState.CLOSED);
         elevator.setPollenSideServoState(Elevator.PollenSideServoState.CLOSED);
         elevator.update();
+
+
     }
 
 }

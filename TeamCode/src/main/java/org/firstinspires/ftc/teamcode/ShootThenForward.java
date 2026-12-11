@@ -45,7 +45,7 @@ public class ShootThenForward extends LinearOpMode {
         pollenShooter.update();
 
 
-        mecanumDrive.drive(0.8,0,0);
+        mecanumDrive.drive(0.3,0,0);
         runTime.reset();
         while (opModeIsActive() && (runTime.seconds() < 1.0)){
             telemetry.addData("Path", "Leg 3: %4.1f S Elapsed", runTime.seconds());

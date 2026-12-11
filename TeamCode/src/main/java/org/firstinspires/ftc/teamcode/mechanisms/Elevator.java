@@ -36,8 +36,6 @@ public class Elevator {
         // For GATES
         nectarSideServo = hwMap.get(Servo.class, "nectarSideServo");
         pollenSideServo = hwMap.get(Servo.class, "pollenSideServo");
-        nectarSideServo.scaleRange(NECTAR_SIDE_CLOSED, NECTAR_SIDE_OPEN);
-        pollenSideServo.scaleRange(POLLEN_SIDE_OPEN, POLLEN_SIDE_CLOSED);
 
         // Magnetic Limit Switch
 
@@ -52,6 +50,14 @@ public class Elevator {
     }
 
     // Gate Methods
+
+    public void setNectarSideServoPos(double pos){
+        nectarSideServo.setPosition(pos);
+    }
+
+    public void setPollenSideServoPos(double pos){
+        pollenSideServo.setPosition(pos);
+    }
     public void openNectarSideServo(){
         nectarSideServo.setPosition(NECTAR_SIDE_OPEN);
     }

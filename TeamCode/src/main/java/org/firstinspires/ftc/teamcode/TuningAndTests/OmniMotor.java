@@ -22,8 +22,7 @@ public class OmniMotor extends OpMode {
 
     @Override
     public void init(){
-        motor1 = hardwareMap.get(DcMotor.class,"nectarShooterMotor");
-        motor2 = hardwareMap.get(DcMotor.class,"pollenShooterMotor");
+        motor1 = hardwareMap.get(DcMotor.class,"pollenShooterMotor");
     }
 
     @Override
@@ -39,7 +38,7 @@ public class OmniMotor extends OpMode {
             }
         }
 
-        if (gamepad1.left_trigger_pressed){
+        /* if (gamepad1.left_trigger_pressed){
             if (motor2DirectionState.equals("Forward")){
                 motor2DirectionState = "Reverse";
                 motor2.setDirection(DcMotorSimple.Direction.REVERSE);
@@ -48,7 +47,7 @@ public class OmniMotor extends OpMode {
                 motor2DirectionState = "Forward";
                 motor2.setDirection(DcMotorSimple.Direction.FORWARD);
             }
-        }
+        } */
 
         if (gamepad1.bWasPressed()){
             stepIndex = (stepIndex + 1) % stepSizes.length;
@@ -64,10 +63,11 @@ public class OmniMotor extends OpMode {
         if(gamepad1.x){
             targetPower = 0;
             motor1.setPower(0);
-            motor2.setPower(0);
         }
 
-        if(gamepad1.rightBumperWasPressed()){
+        motor1.setPower(targetPower);
+
+       /* if(gamepad1.rightBumperWasPressed()){
             if(motorInUse.equals("motor1")){
                 motorInUse = "motor2";
                 motor2.setPower(targetPower);
@@ -77,12 +77,15 @@ public class OmniMotor extends OpMode {
                 motor1.setPower(targetPower);
             }
         }
+        */
+
 
         telemetry.addData("Motor1 Direction State (Right Trigger)", motor1DirectionState);
-        telemetry.addData("Motor2 Direction State (Left Trigger)", motor2DirectionState);
         telemetry.addData("Target Power (R/L DPad)", targetPower);
         telemetry.addData("Step Size", "%.4f (B Button)", stepSizes[stepIndex]);
         telemetry.addData("Motor Being Used (Right Bumper to Switch)", motorInUse);
+        telemetry.addData("Motor1 Power", motor1.getPower());
+
     }
 
     @Override

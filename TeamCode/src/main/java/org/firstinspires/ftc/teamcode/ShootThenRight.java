@@ -44,7 +44,7 @@ public class ShootThenRight extends LinearOpMode {
         pollenShooter.setPollenServoState(PollenShooter.PollenServoState.CLOSED);
         pollenShooter.update();
 
-        mecanumDrive.drive(0.0,0.8,0);
+        mecanumDrive.drive(0.0,0.3,0);
         runTime.reset();
         while (opModeIsActive() && (runTime.seconds() < 1.0)){
             telemetry.addData("Path", "Leg 3: %4.1f S Elapsed", runTime.seconds());
