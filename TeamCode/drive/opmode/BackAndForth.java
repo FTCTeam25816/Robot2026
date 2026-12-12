@@ -1,3 +1,4 @@
+// BackAndForth.java — Repeats a straight out-and-back drive path to check consistency.
 package org.firstinspires.ftc.teamcode.drive.opmode;
 
 import com.acmerobotics.dashboard.config.Config;
@@ -30,6 +31,7 @@ public class BackAndForth extends LinearOpMode {
 
     public static double DISTANCE = 50;
 
+    // Set up the drive and run this test from the Driver Station.
     @Override
     public void runOpMode() throws InterruptedException {
         SampleMecanumDrive drive = new SampleMecanumDrive(hardwareMap);
@@ -42,8 +44,10 @@ public class BackAndForth extends LinearOpMode {
                 .back(DISTANCE)
                 .build();
 
+        // Wait for START before running the drive test.
         waitForStart();
 
+        // Keep repeating the forward and return paths until STOP.
         while (opModeIsActive() && !isStopRequested()) {
             drive.followTrajectory(trajectoryForward);
             drive.followTrajectory(trajectoryBackward);

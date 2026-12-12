@@ -1,3 +1,4 @@
+// TrackWidthTuner.java — Estimates the effective distance between the left and right sides of the drive.
 package org.firstinspires.ftc.teamcode.drive.opmode;
 
 import com.acmerobotics.dashboard.FtcDashboard;
@@ -30,6 +31,7 @@ public class TrackWidthTuner extends LinearOpMode {
     public static int NUM_TRIALS = 5;
     public static int DELAY = 1000; // ms
 
+    // Set up the drive and run this test from the Driver Station.
     @Override
     public void runOpMode() throws InterruptedException {
         Telemetry telemetry = new MultipleTelemetry(this.telemetry, FtcDashboard.getInstance().getTelemetry());
@@ -42,6 +44,7 @@ public class TrackWidthTuner extends LinearOpMode {
         telemetry.addLine("Make sure your robot has enough clearance to turn smoothly");
         telemetry.update();
 
+        // Wait for START before running the drive test.
         waitForStart();
 
         if (isStopRequested()) return;
@@ -60,6 +63,7 @@ public class TrackWidthTuner extends LinearOpMode {
 
             drive.turnAsync(Math.toRadians(ANGLE));
 
+            // Keep updating the drive and collecting heading data during the turn.
             while (!isStopRequested() && drive.isBusy()) {
                 double heading = drive.getPoseEstimate().getHeading();
                 headingAccumulator += Angle.normDelta(heading - lastHeading);

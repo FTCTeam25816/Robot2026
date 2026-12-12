@@ -1,3 +1,4 @@
+// LoggingUtil.java — Creates paths for drive logs and removes older logs when storage is full.
 package org.firstinspires.ftc.teamcode.util;
 
 import org.firstinspires.ftc.robotcore.internal.system.AppUtil;
@@ -16,6 +17,7 @@ public class LoggingUtil {
 
     private static final long LOG_QUOTA = 25 * 1024 * 1024; // 25MB log quota for now
 
+    // Collect saved log files from this folder and its subfolders.
     private static void buildLogList(List<File> logFiles, File dir) {
         for (File file : dir.listFiles()) {
             if (file.isDirectory()) {
@@ -26,6 +28,7 @@ public class LoggingUtil {
         }
     }
 
+    // Remove older files until the saved logs fit the size limit.
     private static void pruneLogsIfNecessary() {
         List<File> logFiles = new ArrayList<>();
         buildLogList(logFiles, ROAD_RUNNER_FOLDER);
@@ -49,6 +52,7 @@ public class LoggingUtil {
     /**
      * Obtain a log file with the provided name
      */
+    // Prepare a location for the requested log file.
     public static File getLogFile(String name) {
         //noinspection ResultOfMethodCallIgnored
         ROAD_RUNNER_FOLDER.mkdirs();

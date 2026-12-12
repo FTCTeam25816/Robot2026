@@ -1,3 +1,4 @@
+// TrackingWheelLateralDistanceTuner.java — Estimates the separation between the two parallel tracking wheels.
 package org.firstinspires.ftc.teamcode.drive.opmode;
 
 import com.acmerobotics.dashboard.config.Config;
@@ -66,6 +67,7 @@ import org.firstinspires.ftc.teamcode.drive.StandardTrackingWheelLocalizer;
 public class TrackingWheelLateralDistanceTuner extends LinearOpMode {
     public static int NUM_TURNS = 10;
 
+    // Set up the drive and run this test from the Driver Station.
     @Override
     public void runOpMode() throws InterruptedException {
         SampleMecanumDrive drive = new SampleMecanumDrive(hardwareMap);
@@ -83,6 +85,7 @@ public class TrackingWheelLateralDistanceTuner extends LinearOpMode {
         telemetry.addLine("Press Y/△ to stop the routine.");
         telemetry.update();
 
+        // Wait for START before running the drive test.
         waitForStart();
 
         if (isStopRequested()) return;
@@ -96,6 +99,7 @@ public class TrackingWheelLateralDistanceTuner extends LinearOpMode {
         boolean tuningFinished = false;
 
         while (!isStopRequested() && !tuningFinished) {
+            // Gamepad 1 right stick left or right turns the robot during the measurement.
             Pose2d vel = new Pose2d(0, 0, -gamepad1.right_stick_x);
             drive.setDrivePower(vel);
 
@@ -114,6 +118,7 @@ public class TrackingWheelLateralDistanceTuner extends LinearOpMode {
             telemetry.addLine("Press Y/△ to conclude routine");
             telemetry.update();
 
+            // Gamepad 1 Y ends the measurement and displays the result.
             if (gamepad1.y)
                 tuningFinished = true;
         }

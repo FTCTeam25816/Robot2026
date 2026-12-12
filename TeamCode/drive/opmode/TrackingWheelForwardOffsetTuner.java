@@ -1,3 +1,4 @@
+// TrackingWheelForwardOffsetTuner.java — Estimates how far the sideways tracking wheel sits from the robot's center.
 package org.firstinspires.ftc.teamcode.drive.opmode;
 
 import com.acmerobotics.dashboard.FtcDashboard;
@@ -41,6 +42,7 @@ public class TrackingWheelForwardOffsetTuner extends LinearOpMode {
     public static int NUM_TRIALS = 5;
     public static int DELAY = 1000; // ms
 
+    // Set up the drive and run this test from the Driver Station.
     @Override
     public void runOpMode() throws InterruptedException {
         Telemetry telemetry = new MultipleTelemetry(this.telemetry, FtcDashboard.getInstance().getTelemetry());
@@ -57,6 +59,7 @@ public class TrackingWheelForwardOffsetTuner extends LinearOpMode {
         telemetry.addLine("Make sure your robot has enough clearance to turn smoothly");
         telemetry.update();
 
+        // Wait for START before running the drive test.
         waitForStart();
 
         if (isStopRequested()) return;
@@ -75,6 +78,7 @@ public class TrackingWheelForwardOffsetTuner extends LinearOpMode {
 
             drive.turnAsync(Math.toRadians(ANGLE));
 
+            // Update the drive and collect heading data during the turn.
             while (!isStopRequested() && drive.isBusy()) {
                 double heading = drive.getPoseEstimate().getHeading();
                 headingAccumulator += Angle.norm(heading - lastHeading);

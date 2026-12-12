@@ -1,3 +1,4 @@
+// SplineTest.java — Tests following a curved route and returning along a second route.
 package org.firstinspires.ftc.teamcode.drive.opmode;
 
 import com.acmerobotics.roadrunner.geometry.Pose2d;
@@ -13,10 +14,12 @@ import org.firstinspires.ftc.teamcode.drive.SampleMecanumDrive;
  */
 @Autonomous(group = "drive")
 public class SplineTest extends LinearOpMode {
+    // Set up the drive and run this test from the Driver Station.
     @Override
     public void runOpMode() throws InterruptedException {
         SampleMecanumDrive drive = new SampleMecanumDrive(hardwareMap);
 
+        // Wait for START before running the drive test.
         waitForStart();
 
         if (isStopRequested()) return;

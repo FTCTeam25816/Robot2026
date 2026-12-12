@@ -1,3 +1,4 @@
+// DriveVelocityPIDTuner.java — Tests the feedback settings used to hold a requested drive speed.
 package org.firstinspires.ftc.teamcode.drive.opmode;
 
 import static org.firstinspires.ftc.teamcode.drive.DriveConstants.MAX_ACCEL;
@@ -58,12 +59,14 @@ public class DriveVelocityPIDTuner extends LinearOpMode {
         TUNING_MODE
     }
 
+    // Plan how speed changes for one forward or backward pass.
     private static MotionProfile generateProfile(boolean movingForward) {
         MotionState start = new MotionState(movingForward ? 0 : DISTANCE, 0, 0, 0);
         MotionState goal = new MotionState(movingForward ? DISTANCE : 0, 0, 0, 0);
         return MotionProfileGenerator.generateSimpleMotionProfile(start, goal, MAX_VEL, MAX_ACCEL);
     }
 
+    // Set up the drive and run this test from the Driver Station.
     @Override
     public void runOpMode() {
         if (!RUN_USING_ENCODER) {
@@ -90,6 +93,7 @@ public class DriveVelocityPIDTuner extends LinearOpMode {
         telemetry.update();
         telemetry.clearAll();
 
+        // Wait for START before running the drive test.
         waitForStart();
 
         if (isStopRequested()) return;
@@ -103,7 +107,9 @@ public class DriveVelocityPIDTuner extends LinearOpMode {
             telemetry.addData("mode", mode);
 
             switch (mode) {
+                // Run the programmed back-and-forth test.
                 case TUNING_MODE:
+                    // Gamepad 1 Y switches to manual driving.
                     if (gamepad1.y) {
                         mode = Mode.DRIVER_MODE;
                         drive.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
@@ -112,6 +118,7 @@ public class DriveVelocityPIDTuner extends LinearOpMode {
                     // calculate and set the motor power
                     double profileTime = clock.seconds() - profileStart;
 
+                    // Start a pass in the opposite direction when the current pass ends.
                     if (profileTime > activeProfile.duration()) {
                         // generate a new profile
                         movingForwards = !movingForwards;
@@ -135,7 +142,9 @@ public class DriveVelocityPIDTuner extends LinearOpMode {
                         );
                     }
                     break;
+                // Let the operator reposition the robot.
                 case DRIVER_MODE:
+                    // Gamepad 1 B returns to the programmed tuning passes.
                     if (gamepad1.b) {
                         drive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
 
@@ -145,6 +154,7 @@ public class DriveVelocityPIDTuner extends LinearOpMode {
                         profileStart = clock.seconds();
                     }
 
+                    // Use the left stick to move and the right stick to turn.
                     drive.setWeightedDrivePower(
                             new Pose2d(
                                     -gamepad1.left_stick_y,

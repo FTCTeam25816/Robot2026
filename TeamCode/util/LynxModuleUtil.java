@@ -1,3 +1,4 @@
+// LynxModuleUtil.java — Checks whether the robot's REV hubs meet the required firmware version.
 package org.firstinspires.ftc.teamcode.util;
 
 import com.qualcomm.hardware.lynx.LynxModule;
@@ -23,12 +24,14 @@ public class LynxModuleUtil {
         public final int minor;
         public final int eng;
 
+        // Store the three numbers in a firmware version.
         public LynxFirmwareVersion(int major, int minor, int eng) {
             this.major = major;
             this.minor = minor;
             this.eng = eng;
         }
 
+        // Check whether two firmware versions match.
         @Override
         public boolean equals(Object other) {
             if (other instanceof LynxFirmwareVersion) {
@@ -40,6 +43,7 @@ public class LynxModuleUtil {
             }
         }
 
+        // Compare firmware versions from the first number to the last.
         @Override
         public int compareTo(LynxFirmwareVersion other) {
             int majorComp = Integer.compare(major, other.major);
@@ -55,6 +59,7 @@ public class LynxModuleUtil {
             }
         }
 
+        // Format the version as three numbers separated by dots.
         @Override
         public String toString() {
             return Misc.formatInvariant("%d.%d.%d", major, minor, eng);
@@ -66,6 +71,7 @@ public class LynxModuleUtil {
      * @param module Lynx module
      * @return parsed firmware version
      */
+    // Read and parse the version reported by a hub.
     public static LynxFirmwareVersion getFirmwareVersion(LynxModule module) {
         String versionString = module.getNullableFirmwareVersionString();
         if (versionString == null) {
@@ -89,6 +95,7 @@ public class LynxModuleUtil {
      * Exception indicating an outdated Lynx firmware version.
      */
     public static class LynxFirmwareVersionException extends RuntimeException {
+        // Report which hubs need a firmware update.
         public LynxFirmwareVersionException(String detailMessage) {
             super(detailMessage);
         }
@@ -98,6 +105,7 @@ public class LynxModuleUtil {
      * Ensure all of the Lynx modules attached to the robot satisfy the minimum requirement.
      * @param hardwareMap hardware map containing Lynx modules
      */
+    // Check each configured hub against the minimum firmware version.
     public static void ensureMinimumFirmwareVersion(HardwareMap hardwareMap) {
         Map<String, LynxFirmwareVersion> outdatedModules = new HashMap<>();
         for (LynxModule module : hardwareMap.getAll(LynxModule.class)) {

@@ -1,3 +1,4 @@
+// TrajectorySequenceRunner.java — Runs route steps, triggers scheduled actions, and reports drive tracking progress.
 package org.firstinspires.ftc.teamcode.trajectorysequence;
 
 import androidx.annotation.Nullable;
@@ -64,6 +65,7 @@ public class TrajectorySequenceRunner {
 
     private List<Integer> lastDriveEncPositions, lastDriveEncVels, lastTrackingEncPositions, lastTrackingEncVels;
 
+    // Set up path following, turn control, timing, and dashboard reporting.
     public TrajectorySequenceRunner(
             TrajectoryFollower follower, PIDCoefficients headingPIDCoefficients, VoltageSensor voltageSensor,
             List<Integer> lastDriveEncPositions, List<Integer> lastDriveEncVels, List<Integer> lastTrackingEncPositions, List<Integer> lastTrackingEncVels
@@ -86,6 +88,7 @@ public class TrajectorySequenceRunner {
         dashboard.setTelemetryTransmissionInterval(25);
     }
 
+    // Save the new route and begin at its first step.
     public void followTrajectorySequenceAsync(TrajectorySequence trajectorySequence) {
         currentTrajectorySequence = trajectorySequence;
         currentSegmentStartTime = clock.seconds();
@@ -104,6 +107,7 @@ public class TrajectorySequenceRunner {
         SequenceSegment currentSegment = null;
 
         if (currentTrajectorySequence != null) {
+            // Finish the route once every step has run.
             if (currentSegmentIndex >= currentTrajectorySequence.size()) {
                 for (TrajectoryMarker marker : remainingMarkers) {
                     marker.getCallback().onMarkerReached();
@@ -122,6 +126,7 @@ public class TrajectorySequenceRunner {
 
             currentSegment = currentTrajectorySequence.get(currentSegmentIndex);
 
+            // Restart the timer and load the actions for the new step.
             if (isNewTransition) {
                 currentSegmentStartTime = now;
                 lastSegmentIndex = currentSegmentIndex;
@@ -138,6 +143,7 @@ public class TrajectorySequenceRunner {
 
             double deltaTime = now - currentSegmentStartTime;
 
+            // Handle a drive path using the trajectory follower.
             if (currentSegment instanceof TrajectorySegment) {
                 Trajectory currentTrajectory = ((TrajectorySegment) currentSegment).getTrajectory();
 
@@ -154,6 +160,7 @@ public class TrajectorySequenceRunner {
                 }
 
                 targetPose = currentTrajectory.get(deltaTime);
+            // Handle an in-place turn using the planned heading.
             } else if (currentSegment instanceof TurnSegment) {
                 MotionState targetState = ((TurnSegment) currentSegment).getMotionProfile().get(deltaTime);
 
@@ -178,6 +185,7 @@ public class TrajectorySequenceRunner {
                     currentSegmentIndex++;
                     driveSignal = new DriveSignal();
                 }
+            // Keep the drive stopped for the scheduled pause.
             } else if (currentSegment instanceof WaitSegment) {
                 lastPoseError = new Pose2d();
 
@@ -189,6 +197,7 @@ public class TrajectorySequenceRunner {
                 }
             }
 
+            // Run actions whose scheduled times have passed.
             while (remainingMarkers.size() > 0 && deltaTime > remainingMarkers.get(0).getTime()) {
                 remainingMarkers.get(0).getCallback().onMarkerReached();
                 remainingMarkers.remove(0);
@@ -203,6 +212,7 @@ public class TrajectorySequenceRunner {
 
         final double NOMINAL_VOLTAGE = 12.0;
         double voltage = voltageSensor.getVoltage();
+        // Adjust the requested output for battery voltage when using open-loop control.
         if (driveSignal != null && !DriveConstants.RUN_USING_ENCODER) {
             driveSignal = new DriveSignal(
                     driveSignal.getVel().times(NOMINAL_VOLTAGE / voltage),
@@ -232,6 +242,7 @@ public class TrajectorySequenceRunner {
         return driveSignal;
     }
 
+    // Draw the route steps, target, and current robot position on the dashboard.
     private void draw(
             Canvas fieldOverlay,
             TrajectorySequence sequence, SequenceSegment currentSegment,
@@ -262,6 +273,7 @@ public class TrajectorySequenceRunner {
         }
 
         if (currentSegment != null) {
+            // Highlight the path that the robot is currently following.
             if (currentSegment instanceof TrajectorySegment) {
                 Trajectory currentTrajectory = ((TrajectorySegment) currentSegment).getTrajectory();
 
@@ -269,11 +281,13 @@ public class TrajectorySequenceRunner {
                 fieldOverlay.setStroke(COLOR_ACTIVE_TRAJECTORY);
 
                 DashboardUtil.drawSampledPath(fieldOverlay, currentTrajectory.getPath());
+            // Highlight the location of the current in-place turn.
             } else if (currentSegment instanceof TurnSegment) {
                 Pose2d pose = currentSegment.getStartPose();
 
                 fieldOverlay.setFill(COLOR_ACTIVE_TURN);
                 fieldOverlay.fillCircle(pose.getX(), pose.getY(), 3);
+            // Highlight the location of the current pause.
             } else if (currentSegment instanceof WaitSegment) {
                 Pose2d pose = currentSegment.getStartPose();
 
@@ -296,10 +310,12 @@ public class TrajectorySequenceRunner {
         DashboardUtil.drawRobot(fieldOverlay, poseEstimate);
     }
 
+    // Report the last difference between the estimated and target positions.
     public Pose2d getLastPoseError() {
         return lastPoseError;
     }
 
+    // Check whether there is a route still running.
     public boolean isBusy() {
         return currentTrajectorySequence != null;
     }
