@@ -18,7 +18,7 @@ public class MainTeleOp extends OpMode {
     private double forward, strafe, rotate;
     Intake intake = new Intake();
     PollenShooter pollenShooter = new PollenShooter();
-    NectarShooter nectarShooter = new NectarShooter();
+    // NectarShooter nectarShooter = new NectarShooter();
     Elevator elevator = new Elevator();
 
 
@@ -29,17 +29,17 @@ public class MainTeleOp extends OpMode {
         intake.init(hardwareMap);
         drive.init(hardwareMap);
         pollenShooter.init(hardwareMap);
-        nectarShooter.init(hardwareMap);
+        // nectarShooter.init(hardwareMap);
     }
 
     @Override
     public void loop(){
         // Drive
-        forward = gamepad1.left_stick_y;
-        strafe = gamepad1.left_stick_x;
-        rotate = gamepad1.right_stick_x;
+        double forward = gamepad1.left_stick_y;
+        double strafe = -gamepad1.left_stick_x;
+        double rotate = -gamepad1.right_stick_x;
 
-        drive.driveFieldRelative(forward, strafe, rotate);
+        drive.drive(forward, strafe, rotate);
 
 
         // Intake
@@ -61,7 +61,8 @@ public class MainTeleOp extends OpMode {
         telemetry.addLine("G1: A for FAST; B for STOP; X for REVERSE");
         telemetry.addLine("");
 
-        // Pollen Shooter
+        // Nectar Shooter
+        /*
         if (gamepad2.rightTriggerWasPressed()){
             if ((nectarShooter.getCurrentNectarShooterState() == NectarShooter.NectarShooterState.IDLE) || (nectarShooter.getCurrentNectarShooterState() == NectarShooter.NectarShooterState.STOPPED)){
                 nectarShooter.setNectarShooterState(NectarShooter.NectarShooterState.FAST);
@@ -96,9 +97,10 @@ public class MainTeleOp extends OpMode {
         telemetry.addLine("G2: RIGHT BUMPER to STOP");
         telemetry.addLine("G1: RIGHT TRIGGER to toggle between CLOSED and OPEN");
         telemetry.addLine("");
+         */
 
 
-        // Nectar Shooter
+        // Pollen Shooter
         if (gamepad2.leftTriggerWasPressed()){
             if ((pollenShooter.getCurrentPollenShooterState() == PollenShooter.PollenShooterState.IDLE) || (pollenShooter.getCurrentPollenShooterState() == PollenShooter.PollenShooterState.STOPPED)){
                 pollenShooter.setPollenShooterState(PollenShooter.PollenShooterState.FAST);
@@ -178,9 +180,9 @@ public class MainTeleOp extends OpMode {
     public void stop(){
         intake.setState(Intake.IntakeState.STOPPED);
         intake.update();
-        nectarShooter.setNectarServoState(NectarShooter.NectarServoState.CLOSED);
-        nectarShooter.setNectarShooterState(NectarShooter.NectarShooterState.STOPPED);
-        nectarShooter.update();
+        // nectarShooter.setNectarServoState(NectarShooter.NectarServoState.CLOSED);
+        // nectarShooter.setNectarShooterState(NectarShooter.NectarShooterState.STOPPED);
+        // nectarShooter.update();
         pollenShooter.setPollenShooterState(PollenShooter.PollenShooterState.STOPPED);
         pollenShooter.setPollenServoState(PollenShooter.PollenServoState.CLOSED);
         pollenShooter.update();

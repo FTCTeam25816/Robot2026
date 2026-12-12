@@ -14,7 +14,7 @@ public class Constants {
     public static final double IDLE_RPM = 900;
 
     public static final double POLLEN_IDLE_POWER = 0.1;
-    public static final double POLLEN_FAST_SHOOTER_POWER = 0.60;
+    public static final double POLLEN_FAST_SHOOTER_POWER = 0.64; // 0.63-0.64 preferably for a single shot
     public static final double NECTAR_IDLE_POWER = 0.1;
     public static final double NECTAR_FAST_SHOOTER_POWER = 0.5;
 

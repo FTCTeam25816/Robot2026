@@ -4,12 +4,14 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.mechanisms.Intake;
+import org.firstinspires.ftc.teamcode.mechanisms.MecanumDrive;
 
 @TeleOp
 public class IntakeTuner extends OpMode {
     Intake intake = new Intake();
     String leftMotorDirectionState = "REVERSE";
     String rightMotorDirectionState = "Forward";
+    MecanumDrive drive = new MecanumDrive();
 
     private double[] stepSizes = {0.1, 0.05, 0.01};
 
@@ -20,10 +22,18 @@ public class IntakeTuner extends OpMode {
     @Override
     public void init(){
         intake.init(hardwareMap);
+        drive.init(hardwareMap);
     }
 
     @Override
     public void loop(){
+
+        double forward = gamepad1.left_stick_y;
+        double strafe = gamepad1.left_stick_x;
+        double rotate = gamepad1.right_stick_x;
+
+        drive.drive(forward, strafe, rotate);
+
         if (gamepad1.right_trigger_pressed){
             intake.changeRightDirection(rightMotorDirectionState);
             if (rightMotorDirectionState.equals("Forward")){

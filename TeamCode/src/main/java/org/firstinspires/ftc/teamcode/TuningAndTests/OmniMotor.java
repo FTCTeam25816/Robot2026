@@ -22,7 +22,7 @@ public class OmniMotor extends OpMode {
 
     @Override
     public void init(){
-        motor1 = hardwareMap.get(DcMotor.class,"pollenShooterMotor");
+        motor1 = hardwareMap.get(DcMotor.class,"nectarShooterMotor");
     }
 
     @Override
