@@ -1,3 +1,4 @@
+// StraightTest.java — Tests a straight move and displays the estimated ending position.
 package org.firstinspires.ftc.teamcode.drive.opmode;
 
 import com.acmerobotics.dashboard.FtcDashboard;
@@ -19,6 +20,7 @@ import org.firstinspires.ftc.teamcode.drive.SampleMecanumDrive;
 public class StraightTest extends LinearOpMode {
     public static double DISTANCE = 60; // in
 
+    // Set up the drive and run this test from the Driver Station.
     @Override
     public void runOpMode() throws InterruptedException {
         Telemetry telemetry = new MultipleTelemetry(this.telemetry, FtcDashboard.getInstance().getTelemetry());
@@ -29,6 +31,7 @@ public class StraightTest extends LinearOpMode {
                 .forward(DISTANCE)
                 .build();
 
+        // Wait for START before running the drive test.
         waitForStart();
 
         if (isStopRequested()) return;

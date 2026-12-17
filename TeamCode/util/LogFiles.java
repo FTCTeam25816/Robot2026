@@ -1,3 +1,4 @@
+// LogFiles.java — Records drive data for each run and makes saved logs available from the controller.
 package org.firstinspires.ftc.teamcode.util;
 
 import android.annotation.SuppressLint;
@@ -38,6 +39,7 @@ public final class LogFiles {
     private static final File ROOT =
             new File(AppUtil.ROOT_FOLDER + "/RoadRunner/logs/");
 
+    // Hold the data collected during the current run.
     public static LogFile log = new LogFile("uninitialized");
 
     public static class LogFile {
@@ -110,16 +112,19 @@ public final class LogFiles {
         public List<List<Integer>> trackingEncPositions = new ArrayList<>();
         public List<List<Integer>> trackingEncVels = new ArrayList<>();
 
+        // Create a record for the selected robot mode.
         public LogFile(String opModeName) {
             this.opModeName = opModeName;
         }
     }
 
+    // Save target and actual motion, voltage, and encoder data.
     public static void record(
             Pose2d targetPose, Pose2d pose, double voltage,
             List<Integer> lastDriveEncPositions, List<Integer> lastDriveEncVels, List<Integer> lastTrackingEncPositions, List<Integer> lastTrackingEncVels
     ) {
         long nsTime = System.nanoTime();
+        // Limit recording to the first three minutes of the run.
         if (nsTime - log.nsStart > 3 * 60 * 1_000_000_000L) {
             return;
         }
@@ -170,6 +175,7 @@ public final class LogFiles {
         final ObjectWriter jsonWriter = new ObjectMapper(new JsonFactory())
                 .writerWithDefaultPrettyPrinter();
 
+        // Start a new log and make room for it on the controller.
         @Override
         public void onOpModePreInit(OpMode opMode) {
             log = new LogFile(opMode.getClass().getCanonicalName());
@@ -192,11 +198,13 @@ public final class LogFiles {
             }
         }
 
+        // Record when the run starts.
         @Override
         public void onOpModePreStart(OpMode opMode) {
             log.nsStart = System.nanoTime();
         }
 
+        // Save the completed log when the run ends.
         @Override
         public void onOpModePostStop(OpMode opMode) {
             log.nsStop = System.nanoTime();
@@ -218,6 +226,7 @@ public final class LogFiles {
     };
 
     @WebHandlerRegistrar
+    // Register pages to list and download saved logs.
     public static void registerRoutes(Context context, WebHandlerManager manager) {
         //noinspection ResultOfMethodCallIgnored
         ROOT.mkdirs();

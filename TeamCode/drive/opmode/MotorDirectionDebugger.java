@@ -1,3 +1,4 @@
+// MotorDirectionDebugger.java — Runs one drive motor at a time to check which wheel turns and in which direction.
 package org.firstinspires.ftc.teamcode.drive.opmode;
 
 import com.acmerobotics.dashboard.FtcDashboard;
@@ -44,6 +45,7 @@ import org.firstinspires.ftc.teamcode.drive.SampleMecanumDrive;
 public class MotorDirectionDebugger extends LinearOpMode {
     public static double MOTOR_POWER = 0.7;
 
+    // Set up the drive and run this test from the Driver Station.
     @Override
     public void runOpMode() throws InterruptedException {
         Telemetry telemetry = new MultipleTelemetry(this.telemetry, FtcDashboard.getInstance().getTelemetry());
@@ -53,6 +55,7 @@ public class MotorDirectionDebugger extends LinearOpMode {
         telemetry.addLine("Press play to begin the debugging opmode");
         telemetry.update();
 
+        // Wait for START before running the drive test.
         waitForStart();
 
         if (isStopRequested()) return;
@@ -70,15 +73,19 @@ public class MotorDirectionDebugger extends LinearOpMode {
             telemetry.addLine("<font face=\"monospace\">&nbsp;&nbsp;A / X&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- Rear&nbsp;&nbsp;Left</font>");
             telemetry.addLine();
 
+            // Gamepad 1 X runs the front-left motor.
             if(gamepad1.x) {
                 drive.setMotorPowers(MOTOR_POWER, 0, 0, 0);
                 telemetry.addLine("Running Motor: Front Left");
+            // Gamepad 1 Y runs the front-right motor.
             } else if(gamepad1.y) {
                 drive.setMotorPowers(0, 0, 0, MOTOR_POWER);
                 telemetry.addLine("Running Motor: Front Right");
+            // Gamepad 1 B runs the rear-right motor.
             } else if(gamepad1.b) {
                 drive.setMotorPowers(0, 0, MOTOR_POWER, 0);
                 telemetry.addLine("Running Motor: Rear Right");
+            // Gamepad 1 A runs the rear-left motor.
             } else if(gamepad1.a) {
                 drive.setMotorPowers(0, MOTOR_POWER, 0, 0);
                 telemetry.addLine("Running Motor: Rear Left");

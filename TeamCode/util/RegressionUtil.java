@@ -1,3 +1,4 @@
+// RegressionUtil.java — Fits recorded drive measurements to estimate motor power settings.
 package org.firstinspires.ftc.teamcode.util;
 
 import androidx.annotation.Nullable;
@@ -23,6 +24,7 @@ public class RegressionUtil {
     public static class RampResult {
         public final double kV, kStatic, rSquare;
 
+        // Store the speed and friction estimates and how closely the fit matches.
         public RampResult(double kV, double kStatic, double rSquare) {
             this.kV = kV;
             this.kStatic = kStatic;
@@ -36,6 +38,7 @@ public class RegressionUtil {
     public static class AccelResult {
         public final double kA, rSquare;
 
+        // Store the acceleration estimate and how closely the fit matches.
         public AccelResult(double kA, double rSquare) {
             this.kA = kA;
             this.rSquare = rSquare;
@@ -50,6 +53,7 @@ public class RegressionUtil {
      * @param y y-values
      * @return derivative values
      */
+    // Estimate how fast the measured values change over time.
     private static List<Double> numericalDerivative(List<Double> x, List<Double> y) {
         List<Double> deriv = new ArrayList<>(x.size());
         for (int i = 1; i < x.size() - 1; i++) {
@@ -78,6 +82,7 @@ public class RegressionUtil {
      * @param fitStatic fit kStatic
      * @param file log file
      */
+    // Use a slow power ramp to estimate speed and friction settings.
     public static RampResult fitRampData(List<Double> timeSamples, List<Double> positionSamples,
                                          List<Double> powerSamples, boolean fitStatic,
                                          @Nullable File file) {
@@ -118,6 +123,7 @@ public class RegressionUtil {
      * @param rampResult ramp result
      * @param file log file
      */
+    // Use acceleration data to estimate the power needed to change speed.
     public static AccelResult fitAccelData(List<Double> timeSamples, List<Double> positionSamples,
                                            List<Double> powerSamples, RampResult rampResult,
                                            @Nullable File file) {

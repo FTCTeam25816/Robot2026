@@ -1,3 +1,4 @@
+// LocalizationTest.java — Lets the driver compare the robot's estimated position with its actual movement.
 package org.firstinspires.ftc.teamcode.drive.opmode;
 
 import com.acmerobotics.roadrunner.geometry.Pose2d;
@@ -16,15 +17,18 @@ import org.firstinspires.ftc.teamcode.drive.SampleMecanumDrive;
  */
 @TeleOp(group = "drive")
 public class LocalizationTest extends LinearOpMode {
+    // Set up the drive and run this test from the Driver Station.
     @Override
     public void runOpMode() throws InterruptedException {
         SampleMecanumDrive drive = new SampleMecanumDrive(hardwareMap);
 
         drive.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
 
+        // Wait for START before running the drive test.
         waitForStart();
 
         while (!isStopRequested()) {
+            // Use Gamepad 1's left stick to move and right stick to turn.
             drive.setWeightedDrivePower(
                     new Pose2d(
                             -gamepad1.left_stick_y,

@@ -1,3 +1,4 @@
+// FollowerPIDTuner.java — Repeats a square drive pattern so the path-following settings can be tuned.
 package org.firstinspires.ftc.teamcode.drive.opmode;
 
 import com.acmerobotics.dashboard.config.Config;
@@ -26,6 +27,7 @@ import org.firstinspires.ftc.teamcode.trajectorysequence.TrajectorySequence;
 public class FollowerPIDTuner extends LinearOpMode {
     public static double DISTANCE = 48; // in
 
+    // Set up the drive and run this test from the Driver Station.
     @Override
     public void runOpMode() throws InterruptedException {
         SampleMecanumDrive drive = new SampleMecanumDrive(hardwareMap);
@@ -34,10 +36,12 @@ public class FollowerPIDTuner extends LinearOpMode {
 
         drive.setPoseEstimate(startPose);
 
+        // Wait for START before running the drive test.
         waitForStart();
 
         if (isStopRequested()) return;
 
+        // Repeat the drive pattern while the test is running.
         while (!isStopRequested()) {
             TrajectorySequence trajSeq = drive.trajectorySequenceBuilder(startPose)
                     .forward(DISTANCE)

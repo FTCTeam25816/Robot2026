@@ -1,3 +1,4 @@
+// MaxAngularVeloTuner.java — Measures the highest turning speed reached during a full-power spin.
 package org.firstinspires.ftc.teamcode.drive.opmode;
 
 import com.acmerobotics.dashboard.FtcDashboard;
@@ -30,6 +31,7 @@ public class MaxAngularVeloTuner extends LinearOpMode {
     private ElapsedTime timer;
     private double maxAngVelocity = 0.0;
 
+    // Set up the drive and run this test from the Driver Station.
     @Override
     public void runOpMode() throws InterruptedException {
         SampleMecanumDrive drive = new SampleMecanumDrive(hardwareMap);
@@ -44,6 +46,7 @@ public class MaxAngularVeloTuner extends LinearOpMode {
         telemetry.addLine("Press start when ready.");
         telemetry.update();
 
+        // Wait for START before running the drive test.
         waitForStart();
 
         telemetry.clearAll();
@@ -52,6 +55,7 @@ public class MaxAngularVeloTuner extends LinearOpMode {
         drive.setDrivePower(new Pose2d(0, 0, 1));
         timer = new ElapsedTime();
 
+        // Measure the fastest rotation during the timed spin.
         while (!isStopRequested() && timer.seconds() < RUNTIME) {
             drive.updatePoseEstimate();
 

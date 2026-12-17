@@ -1,3 +1,4 @@
+// AxisDirection.java — Names the available positive and negative sensor axis directions.
 package org.firstinspires.ftc.teamcode.util;
 
 /**

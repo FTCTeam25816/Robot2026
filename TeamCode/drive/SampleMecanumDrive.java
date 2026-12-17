@@ -1,3 +1,4 @@
+// SampleMecanumDrive.java — Connects Road Runner path following to a four-wheel drive that can slide sideways.
 package org.firstinspires.ftc.teamcode.drive;
 
 import androidx.annotation.NonNull;
@@ -79,6 +80,7 @@ public class SampleMecanumDrive extends MecanumDrive {
     private List<Integer> lastEncPositions = new ArrayList<>();
     private List<Integer> lastEncVels = new ArrayList<>();
 
+    // Connect the drive hardware and configure the path follower.
     public SampleMecanumDrive(HardwareMap hardwareMap) {
         super(kV, kA, kStatic, TRACK_WIDTH, TRACK_WIDTH, LATERAL_MULTIPLIER);
 
@@ -136,18 +138,22 @@ public class SampleMecanumDrive extends MecanumDrive {
         );
     }
 
+    // Begin planning one drive path from the supplied position and heading.
     public TrajectoryBuilder trajectoryBuilder(Pose2d startPose) {
         return new TrajectoryBuilder(startPose, VEL_CONSTRAINT, ACCEL_CONSTRAINT);
     }
 
+    // Begin planning one drive path from the supplied position and heading.
     public TrajectoryBuilder trajectoryBuilder(Pose2d startPose, boolean reversed) {
         return new TrajectoryBuilder(startPose, reversed, VEL_CONSTRAINT, ACCEL_CONSTRAINT);
     }
 
+    // Begin planning one drive path from the supplied position and heading.
     public TrajectoryBuilder trajectoryBuilder(Pose2d startPose, double startHeading) {
         return new TrajectoryBuilder(startPose, startHeading, VEL_CONSTRAINT, ACCEL_CONSTRAINT);
     }
 
+    // Begin planning a route with multiple movements or waits.
     public TrajectorySequenceBuilder trajectorySequenceBuilder(Pose2d startPose) {
         return new TrajectorySequenceBuilder(
                 startPose,
@@ -156,6 +162,7 @@ public class SampleMecanumDrive extends MecanumDrive {
         );
     }
 
+    // Start an in-place turn and let the caller keep updating the drive.
     public void turnAsync(double angle) {
         trajectorySequenceRunner.followTrajectorySequenceAsync(
                 trajectorySequenceBuilder(getPoseEstimate())
@@ -164,11 +171,13 @@ public class SampleMecanumDrive extends MecanumDrive {
         );
     }
 
+    // Start a turn and wait for it to finish.
     public void turn(double angle) {
         turnAsync(angle);
         waitForIdle();
     }
 
+    // Start a path and let the caller keep updating the drive.
     public void followTrajectoryAsync(Trajectory trajectory) {
         trajectorySequenceRunner.followTrajectorySequenceAsync(
                 trajectorySequenceBuilder(trajectory.start())
@@ -177,51 +186,61 @@ public class SampleMecanumDrive extends MecanumDrive {
         );
     }
 
+    // Follow one path and wait for it to finish.
     public void followTrajectory(Trajectory trajectory) {
         followTrajectoryAsync(trajectory);
         waitForIdle();
     }
 
+    // Start a route and let the caller keep updating the drive.
     public void followTrajectorySequenceAsync(TrajectorySequence trajectorySequence) {
         trajectorySequenceRunner.followTrajectorySequenceAsync(trajectorySequence);
     }
 
+    // Follow all route steps and wait for them to finish.
     public void followTrajectorySequence(TrajectorySequence trajectorySequence) {
         followTrajectorySequenceAsync(trajectorySequence);
         waitForIdle();
     }
 
+    // Report the latest difference between the estimated and target positions.
     public Pose2d getLastError() {
         return trajectorySequenceRunner.getLastPoseError();
     }
 
+    // Read the robot's estimated position and apply the next drive command.
     public void update() {
         updatePoseEstimate();
         DriveSignal signal = trajectorySequenceRunner.update(getPoseEstimate(), getPoseVelocity());
         if (signal != null) setDriveSignal(signal);
     }
 
+    // Keep updating the drive until the movement finishes or the thread is interrupted.
     public void waitForIdle() {
         while (!Thread.currentThread().isInterrupted() && isBusy())
             update();
     }
 
+    // Check whether the route is still running.
     public boolean isBusy() {
         return trajectorySequenceRunner.isBusy();
     }
 
+    // Apply the same control mode to the drive motors.
     public void setMode(DcMotor.RunMode runMode) {
         for (DcMotorEx motor : motors) {
             motor.setMode(runMode);
         }
     }
 
+    // Choose how the drive motors react when power is zero.
     public void setZeroPowerBehavior(DcMotor.ZeroPowerBehavior zeroPowerBehavior) {
         for (DcMotorEx motor : motors) {
             motor.setZeroPowerBehavior(zeroPowerBehavior);
         }
     }
 
+    // Apply the selected speed-control settings to the motors.
     public void setPIDFCoefficients(DcMotor.RunMode runMode, PIDFCoefficients coefficients) {
         PIDFCoefficients compensatedCoefficients = new PIDFCoefficients(
                 coefficients.p, coefficients.i, coefficients.d,
@@ -233,6 +252,7 @@ public class SampleMecanumDrive extends MecanumDrive {
         }
     }
 
+    // Scale the requested movement and turning so the drive can apply both.
     public void setWeightedDrivePower(Pose2d drivePower) {
         Pose2d vel = drivePower;
 
@@ -254,6 +274,7 @@ public class SampleMecanumDrive extends MecanumDrive {
     }
 
     @NonNull
+    // Read wheel travel from the motor encoders.
     @Override
     public List<Double> getWheelPositions() {
         lastEncPositions.clear();
@@ -267,6 +288,7 @@ public class SampleMecanumDrive extends MecanumDrive {
         return wheelPositions;
     }
 
+    // Read wheel speed from the motor encoders.
     @Override
     public List<Double> getWheelVelocities() {
         lastEncVels.clear();
@@ -280,6 +302,7 @@ public class SampleMecanumDrive extends MecanumDrive {
         return wheelVelocities;
     }
 
+    // Send the calculated power commands to the drive motors.
     @Override
     public void setMotorPowers(double v, double v1, double v2, double v3) {
         leftFront.setPower(v);
@@ -288,16 +311,19 @@ public class SampleMecanumDrive extends MecanumDrive {
         rightFront.setPower(v3);
     }
 
+    // Report the heading supplied to Road Runner.
     @Override
     public double getRawExternalHeading() {
         return imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.RADIANS);
     }
 
+    // Report the heading rate supplied to Road Runner.
     @Override
     public Double getExternalHeadingVelocity() {
         return (double) imu.getRobotAngularVelocity(AngleUnit.RADIANS).zRotationRate;
     }
 
+    // Set the top drive and turn speeds used for path planning.
     public static TrajectoryVelocityConstraint getVelocityConstraint(double maxVel, double maxAngularVel, double trackWidth) {
         return new MinVelocityConstraint(Arrays.asList(
                 new AngularVelocityConstraint(maxAngularVel),
@@ -305,6 +331,7 @@ public class SampleMecanumDrive extends MecanumDrive {
         ));
     }
 
+    // Limit how quickly the planned speed can change.
     public static TrajectoryAccelerationConstraint getAccelerationConstraint(double maxAccel) {
         return new ProfileAccelerationConstraint(maxAccel);
     }

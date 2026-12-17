@@ -1,3 +1,4 @@
+// AxesSigns.java — Lists the combinations of positive and negative sensor axes.
 package org.firstinspires.ftc.teamcode.util;
 
 /**
@@ -19,6 +20,7 @@ public enum AxesSigns {
         this.bVal = bVal;
     }
 
+    // Look up which axes are reversed from the saved numeric code.
     public static AxesSigns fromBinaryValue(int bVal) {
         int maskedVal = bVal & 0x07;
         switch (maskedVal) {

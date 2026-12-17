@@ -1,3 +1,4 @@
+// AutomaticFeedforwardTuner.java — Measures how much motor power a planned drive motion needs.
 package org.firstinspires.ftc.teamcode.drive.opmode;
 
 import static org.firstinspires.ftc.teamcode.drive.DriveConstants.MAX_RPM;
@@ -38,6 +39,7 @@ public class AutomaticFeedforwardTuner extends LinearOpMode {
     public static double MAX_POWER = 0.7;
     public static double DISTANCE = 100; // in
 
+    // Set up the drive and run this test from the Driver Station.
     @Override
     public void runOpMode() throws InterruptedException {
         if (RUN_USING_ENCODER) {
@@ -54,6 +56,7 @@ public class AutomaticFeedforwardTuner extends LinearOpMode {
         telemetry.addLine("Press play to begin the feedforward tuning routine");
         telemetry.update();
 
+        // Wait for START before running the drive test.
         waitForStart();
 
         if (isStopRequested()) return;
@@ -65,13 +68,17 @@ public class AutomaticFeedforwardTuner extends LinearOpMode {
 
         boolean fitIntercept = false;
         while (!isStopRequested()) {
+            // Gamepad 1 Y accepts the optional measurement at this prompt.
             if (gamepad1.y) {
                 fitIntercept = true;
+                // Wait for Y to be released so one press answers only one prompt.
                 while (!isStopRequested() && gamepad1.y) {
                     idle();
                 }
                 break;
+            // Gamepad 1 B skips the optional measurement at this prompt.
             } else if (gamepad1.b) {
+                // Wait for B to be released before moving to the next prompt.
                 while (!isStopRequested() && gamepad1.b) {
                     idle();
                 }
@@ -86,9 +93,11 @@ public class AutomaticFeedforwardTuner extends LinearOpMode {
         telemetry.addLine("Press (Y/Δ) to begin");
         telemetry.update();
 
+        // Wait for Gamepad 1 Y before running the test.
         while (!isStopRequested() && !gamepad1.y) {
             idle();
         }
+        // Wait for Y to be released so one press answers only one prompt.
         while (!isStopRequested() && gamepad1.y) {
             idle();
         }
@@ -146,13 +155,17 @@ public class AutomaticFeedforwardTuner extends LinearOpMode {
 
         boolean fitAccelFF = false;
         while (!isStopRequested()) {
+            // Gamepad 1 Y accepts the optional measurement at this prompt.
             if (gamepad1.y) {
                 fitAccelFF = true;
+                // Wait for Y to be released so one press answers only one prompt.
                 while (!isStopRequested() && gamepad1.y) {
                     idle();
                 }
                 break;
+            // Gamepad 1 B skips the optional measurement at this prompt.
             } else if (gamepad1.b) {
+                // Wait for B to be released before moving to the next prompt.
                 while (!isStopRequested() && gamepad1.b) {
                     idle();
                 }
@@ -167,9 +180,11 @@ public class AutomaticFeedforwardTuner extends LinearOpMode {
             telemetry.addLine("Press (Y/Δ) to continue");
             telemetry.update();
 
+            // Wait for Gamepad 1 Y before running the test.
             while (!isStopRequested() && !gamepad1.y) {
                 idle();
             }
+            // Wait for Y to be released so one press answers only one prompt.
             while (!isStopRequested() && gamepad1.y) {
                 idle();
             }

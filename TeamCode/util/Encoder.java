@@ -1,3 +1,4 @@
+// Encoder.java — Reads an encoder and corrects wrapped speed readings.
 package org.firstinspires.ftc.teamcode.util;
 
 import com.acmerobotics.roadrunner.util.NanoClock;
@@ -11,6 +12,7 @@ import com.qualcomm.robotcore.hardware.DcMotorSimple;
 public class Encoder {
     private final static int CPS_STEP = 0x10000;
 
+    // Choose the wrapped speed nearest the estimate from position changes.
     private static double inverseOverflow(double input, double estimate) {
         // convert to uint16
         int real = (int) input & 0xffff;
@@ -32,6 +34,7 @@ public class Encoder {
             this.multiplier = multiplier;
         }
 
+        // Return the sign used for the chosen direction.
         public int getMultiplier() {
             return multiplier;
         }
@@ -47,6 +50,7 @@ public class Encoder {
     private double[] velocityEstimates;
     private double lastUpdateTime;
 
+    // Set up an encoder reader for the given motor connection.
     public Encoder(DcMotorEx motor, NanoClock clock) {
         this.motor = motor;
         this.clock = clock;
@@ -58,14 +62,17 @@ public class Encoder {
         this.lastUpdateTime = clock.seconds();
     }
 
+    // Set up an encoder reader for the given motor connection.
     public Encoder(DcMotorEx motor) {
         this(motor, NanoClock.system());
     }
 
+    // Report the current reading direction.
     public Direction getDirection() {
         return direction;
     }
 
+    // Combine the motor direction with the encoder reader direction.
     private int getMultiplier() {
         return getDirection().getMultiplier() * (motor.getDirection() == DcMotorSimple.Direction.FORWARD ? 1 : -1);
     }
@@ -74,6 +81,7 @@ public class Encoder {
      * Allows you to set the direction of the counts and velocity without modifying the motor's direction state
      * @param direction either reverse or forward depending on if encoder counts should be negated
      */
+    // Choose whether to reverse the readings.
     public void setDirection(Direction direction) {
         this.direction = direction;
     }
@@ -84,6 +92,7 @@ public class Encoder {
      *
      * @return encoder position
      */
+    // Read position and update the speed estimate from recent movement.
     public int getCurrentPosition() {
         int multiplier = getMultiplier();
         int currentPosition = motor.getCurrentPosition() * multiplier;
@@ -104,6 +113,7 @@ public class Encoder {
      *
      * @return raw velocity
      */
+    // Read the reported velocity with the direction correction.
     public double getRawVelocity() {
         int multiplier = getMultiplier();
         return motor.getVelocity() * multiplier;
@@ -116,6 +126,7 @@ public class Encoder {
      *
      * @return corrected velocity
      */
+    // Use recent movement to correct speed values that wrap around.
     public double getCorrectedVelocity() {
         double median = velocityEstimates[0] > velocityEstimates[1]
                 ? Math.max(velocityEstimates[1], Math.min(velocityEstimates[0], velocityEstimates[2]))

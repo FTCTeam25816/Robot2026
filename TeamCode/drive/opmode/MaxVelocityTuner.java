@@ -1,3 +1,4 @@
+// MaxVelocityTuner.java — Measures the highest drive speed reached during a full-power run.
 package org.firstinspires.ftc.teamcode.drive.opmode;
 
 import com.acmerobotics.dashboard.FtcDashboard;
@@ -34,6 +35,7 @@ public class MaxVelocityTuner extends LinearOpMode {
 
     private VoltageSensor batteryVoltageSensor;
 
+    // Set up the drive and run this test from the Driver Station.
     @Override
     public void runOpMode() throws InterruptedException {
         SampleMecanumDrive drive = new SampleMecanumDrive(hardwareMap);
@@ -50,6 +52,7 @@ public class MaxVelocityTuner extends LinearOpMode {
         telemetry.addLine("Press start when ready.");
         telemetry.update();
 
+        // Wait for START before running the drive test.
         waitForStart();
 
         telemetry.clearAll();
@@ -58,6 +61,7 @@ public class MaxVelocityTuner extends LinearOpMode {
         drive.setDrivePower(new Pose2d(1, 0, 0));
         timer = new ElapsedTime();
 
+        // Measure the fastest wheel speed during the timed run.
         while (!isStopRequested() && timer.seconds() < RUNTIME) {
             drive.updatePoseEstimate();
 
@@ -78,6 +82,7 @@ public class MaxVelocityTuner extends LinearOpMode {
         while (!isStopRequested() && opModeIsActive()) idle();
     }
 
+    // Convert inches per second to encoder counts per second.
     private double veloInchesToTicks(double inchesPerSec) {
         return inchesPerSec / (2 * Math.PI * DriveConstants.WHEEL_RADIUS) / DriveConstants.GEAR_RATIO * DriveConstants.TICKS_PER_REV;
     }

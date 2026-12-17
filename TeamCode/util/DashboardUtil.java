@@ -1,3 +1,4 @@
+// DashboardUtil.java — Draws the robot, its route, and its position history on FTC Dashboard.
 package org.firstinspires.ftc.teamcode.util;
 
 import com.acmerobotics.dashboard.canvas.Canvas;
@@ -15,6 +16,7 @@ public class DashboardUtil {
     private static final double ROBOT_RADIUS = 9; // in
 
 
+    // Connect past robot positions to show where it traveled.
     public static void drawPoseHistory(Canvas canvas, List<Pose2d> poseHistory) {
         double[] xPoints = new double[poseHistory.size()];
         double[] yPoints = new double[poseHistory.size()];
@@ -26,6 +28,7 @@ public class DashboardUtil {
         canvas.strokePolyline(xPoints, yPoints);
     }
 
+    // Draw a path as connected points along the planned route.
     public static void drawSampledPath(Canvas canvas, Path path, double resolution) {
         int samples = (int) Math.ceil(path.length() / resolution);
         double[] xPoints = new double[samples];
@@ -40,10 +43,12 @@ public class DashboardUtil {
         canvas.strokePolyline(xPoints, yPoints);
     }
 
+    // Draw a path as connected points along the planned route.
     public static void drawSampledPath(Canvas canvas, Path path) {
         drawSampledPath(canvas, path, DEFAULT_RESOLUTION);
     }
 
+    // Draw the robot's current position and heading.
     public static void drawRobot(Canvas canvas, Pose2d pose) {
         canvas.strokeCircle(pose.getX(), pose.getY(), ROBOT_RADIUS);
         Vector2d v = pose.headingVec().times(ROBOT_RADIUS);

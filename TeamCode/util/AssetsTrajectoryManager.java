@@ -1,3 +1,4 @@
+// AssetsTrajectoryManager.java — Loads saved Road Runner paths from the Android app assets.
 package org.firstinspires.ftc.teamcode.util;
 
 import androidx.annotation.Nullable;
@@ -35,6 +36,7 @@ public class AssetsTrajectoryManager {
     /**
      * Loads a trajectory config with the given name.
      */
+    // Read the saved settings for the named path.
     public static @Nullable TrajectoryConfig loadConfig(String name) {
         try {
             InputStream inputStream = AppUtil.getDefContext().getAssets().open(
@@ -48,6 +50,7 @@ public class AssetsTrajectoryManager {
     /**
      * Loads a trajectory builder with the given name.
      */
+    // Use the saved drive and path settings to prepare a path builder.
     public static @Nullable TrajectoryBuilder loadBuilder(String name) {
         TrajectoryGroupConfig groupConfig = loadGroupConfig();
         TrajectoryConfig config = loadConfig(name);
@@ -60,6 +63,7 @@ public class AssetsTrajectoryManager {
     /**
      * Loads a trajectory with the given name.
      */
+    // Build the named path from its saved settings.
     public static @Nullable Trajectory load(String name) {
         TrajectoryBuilder builder = loadBuilder(name);
         if (builder == null) {
